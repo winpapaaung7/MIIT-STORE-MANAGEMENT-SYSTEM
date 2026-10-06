@@ -4,6 +4,8 @@ import MainLayout from "../components/layout/MainLayout";
 const InventoryPage = lazy(() => import("../screens/Inventory/InventoryPage"));
 const DepartmentPage = lazy(() => import("../screens/Departments/DepartmentPage"));
 const DepartmentRoomsPage = lazy(() => import("../screens/Departments/DepartmentRoomsPage"));
+const MyDepartmentPage = lazy(() => import("../screens/Departments/MyDepartmentPage"));
+const ItsmDepartmentPage = lazy(() => import("../screens/Departments/ItsmDepartmentPage"));
 const AccessoryDetailsPage = lazy(() => import("../screens/AccessoryDetails/AccessoryDetailsPage"));
 const PublicAccessoryScanPage = lazy(() => import("../screens/AccessoryDetails/PublicAccessoryScanPage"));
 const LaptopRentalPage = lazy(() => import("../screens/LaptopRental/LaptopRentalpage"));
@@ -23,9 +25,9 @@ export default function AppRoutes() { return <Suspense fallback={<div role="stat
     <Route element={<ProtectedRoute roles={rolesFor("/")} />}><Route path="dashboard" element={<DashboardPage />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/inventory")} />}><Route path="inventory" element={<InventoryPage />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/accessories")} />}><Route path="accessories" element={<AccessoryDetailsPage />} /></Route>
-    <Route element={<ProtectedRoute roles={rolesFor("/my-department")} />}><Route path="my-department" element={<DashboardPage scope="mine" />} /></Route>
+    <Route element={<ProtectedRoute roles={rolesFor("/my-department")} />}><Route path="my-department" element={<MyDepartmentPage />} /><Route path="my-department/dashboard" element={<DashboardPage scope="mine" />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/laptop-rental")} />}><Route path="laptop-rental" element={<LaptopRentalPage />} /></Route>
-    <Route element={<ProtectedRoute roles={rolesFor("/rental-dashboard")} />}><Route path="rental-dashboard" element={<Navigate to="/laptop-rental" replace />} /></Route>
+    <Route element={<ProtectedRoute roles={rolesFor("/rental-dashboard")} />}><Route path="rental-dashboard" element={<ItsmDepartmentPage />} /><Route path="rental-dashboard/room" element={<DashboardPage scope="rental" />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/departments")} />}><Route path="departments" element={<DepartmentPage />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/departments")} />}><Route path="departments/:departmentId" element={<DepartmentRoomsPage />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/departments")} />}><Route path="departments/:departmentId/dashboard" element={<DashboardPage />} /></Route>
@@ -34,7 +36,6 @@ export default function AppRoutes() { return <Suspense fallback={<div role="stat
     <Route element={<ProtectedRoute roles={rolesFor("/students")} />}><Route path="students" element={<Navigate to="/laptop-rental" replace />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/teachers")} />}><Route path="teachers" element={<Navigate to="/laptop-rental" replace />} /></Route>
     <Route element={<ProtectedRoute roles={rolesFor("/returns")} />}><Route path="returns" element={<Navigate to="/laptop-rental" replace />} /></Route>
-    <Route element={<ProtectedRoute roles={rolesFor("/transfers")} />}><Route path="transfers" element={<Navigate to="/inventory" replace />} /></Route>
   </Route></Route>
   <Route path="*" element={<Navigate to="/" replace />} />
 </Routes></Suspense>; }
