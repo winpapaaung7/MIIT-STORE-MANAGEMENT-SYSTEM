@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { AlertTriangle, ArrowRight, Boxes, Check, CheckCircle2, ChevronDown, ChevronLeft, ChevronRight, ClipboardCheck, type LucideIcon } from "lucide-react";
@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { type TranslationKey, useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/auth/AuthContext";
-import InventoryPage from "@/screens/Inventory/InventoryPage";
+const InventoryPage = lazy(() => import("@/screens/Inventory/InventoryPage"));
 import DepartmentHistory from "@/screens/Dashboard/DepartmentHistory";
 
 const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
@@ -33,11 +33,18 @@ export default function DashboardPage({ scope }: { scope?: "mine" | "rental" }) 
   const urlRoomId = searchParams.get("roomId") ?? "";
   const [data, setData] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const controller = useRef<AbortController | null>(null);
   const [filters, setFilters] = useState(() => ({ academicYearId: "", departmentId: urlDepartmentId, categoryId: "", roomId: urlRoomId, status: "", departmentItemsPage: 1 }));
   const [hover, setHover] = useState<string | null>(null);
   const request = useRef(0);
 
   const load = useCallback(async () => {
+    if (!accessToken) return;
+    controller.current?.abort();
+    const currentController = new AbortController();
+    controller.current = currentController;
+    const timeout = window.setTimeout(() => currentController.abort("timeout"), 30_000);
     const query = new URLSearchParams({ departmentItemsPage: String(filters.departmentItemsPage), departmentItemsLimit: "8", recentItemsLimit: "5" });
     if (scope) query.set("scope", scope);
     Object.entries(filters).forEach(([key, value]) => { if (value && key !== "departmentItemsPage" && !(key === "roomId" && value === "storage")) query.set(key, String(value)); });
@@ -45,13 +52,17 @@ export default function DashboardPage({ scope }: { scope?: "mine" | "rental" }) 
     const id = ++request.current;
     setLoading(true);
     try {
-      const response = await fetch(`${API}/api/dashboard/overview?${query}`, { headers: { Authorization: `Bearer ${accessToken ?? ""}` } });
+      const response = await fetch(`${API}/api/dashboard/overview?${query}`, { signal: currentController.signal, headers: { Authorization: `Bearer ${accessToken}` } });
       const payload = await response.json();
-      if (id === request.current) setData(payload);
-    } finally { if (id === request.current) setLoading(false); }
+      if (!response.ok || !payload.ok) throw new Error(payload.message ?? "Unable to load dashboard");
+      if (id === request.current) { setData(payload); setLoadError(""); }
+    } catch (error) {
+      if (id === request.current && currentController.signal.reason === "timeout") setLoadError("The server took too long to respond. Please retry.");
+      else if (!currentController.signal.aborted && id === request.current) setLoadError(error instanceof Error ? error.message : "Unable to load dashboard");
+    } finally { window.clearTimeout(timeout); if (id === request.current) setLoading(false); }
   }, [accessToken, filters, hover, scope]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => { void load(); return () => controller.current?.abort(); }, [load]);
   useEffect(() => {
     const refreshAfterTransfer = () => void load();
     window.addEventListener("inventory-transfer-complete", refreshAfterTransfer);
@@ -139,6 +150,7 @@ export default function DashboardPage({ scope }: { scope?: "mine" | "rental" }) 
   };
 
   return <div className="dashboard-page space-y-6 pb-4">
+    {loadError && <div role="alert" className="flex items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700"><span>{loadError}</span><Button variant="outline" onClick={() => void load()}>Retry</Button></div>}
     <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-2">
       {isDepartmentDashboard && <Button type="button" variant="ghost" size="icon" aria-label="Back to Departments" title="Back to Departments" onClick={() => navigate(scope === "mine" ? "/my-department" : scope === "rental" ? "/rental-dashboard" : "/departments")}><ChevronLeft className="size-5" /></Button>}
       <h1 className="text-3xl font-bold text-slate-950">{scope === "mine" ? `${user?.department?.name ?? "My Department"}${selectedDashboardRoom?.name ? selectedDashboardRoom.name === "Room number not assigned" ? " · Room number not assigned" : ` · Room ${selectedDashboardRoom.name}` : ""} Dashboard` : scope === "rental" ? `${selectedDepartment?.name ?? "ITSM"} Dashboard` : isDepartmentDashboard ? `${selectedDepartment?.name ?? "Department"}${selectedDashboardRoom?.name ? selectedDashboardRoom.name === "Room number not assigned" ? " · Room number not assigned" : ` · Room ${selectedDashboardRoom.name}` : ""} Dashboard` : t("dashboard")}</h1>
@@ -165,7 +177,7 @@ export default function DashboardPage({ scope }: { scope?: "mine" | "rental" }) 
       <Card className="min-w-0 overflow-hidden border-slate-200 shadow-sm"><CardHeader><CardTitle className="text-base">{t("departmentOverview")}</CardTitle></CardHeader><CardContent className="p-0"><div className="h-64 overflow-x-auto"><div className="h-full min-w-[760px]" style={{ width: Math.max(620, departments.length * 82) }}><ResponsiveContainer width="100%" height="100%"><BarChart data={departments} margin={{ left: 8, right: 12, bottom: 24 }} onClick={(state: any) => chooseDepartment(state?.activePayload?.[0]?.payload?.departmentId)}><XAxis dataKey="departmentName" interval={0} height={54} tick={<DepartmentAxisTick departments={departments} onSelect={chooseDepartment} />} /><YAxis allowDecimals={false} /><Tooltip content={<DepartmentTooltip />} /><Bar dataKey="available" name={t("available")} stackId="units" barSize={14}>{departments.map((row: any) => <Cell key={row.departmentId} onClick={() => chooseDepartment(row.departmentId)} fill={colors.available} fillOpacity={!hover || String(row.departmentId) === hover ? 1 : 0.3} />)}</Bar><Bar dataKey="inUse" name={t("inUse")} stackId="units" barSize={14}>{departments.map((row: any) => <Cell key={row.departmentId} onClick={() => chooseDepartment(row.departmentId)} fill={colors.inUse} fillOpacity={!hover || String(row.departmentId) === hover ? 1 : 0.3} />)}</Bar><Bar dataKey="damagedMaintenance" name={t("damagedMaintenance")} stackId="units" barSize={14}>{departments.map((row: any) => <Cell key={row.departmentId} onClick={() => chooseDepartment(row.departmentId)} fill={colors.damaged} fillOpacity={!hover || String(row.departmentId) === hover ? 1 : 0.3} />)}</Bar></BarChart></ResponsiveContainer></div></div></CardContent></Card>
       <Items t={t} data={data?.departmentItems} page={filters.departmentItemsPage} setPage={(page: number) => setFilters((current) => ({ ...current, departmentItemsPage: page }))} onOpenItem={openItemDetails} />
     </section>}
-    {isDepartmentDashboard && selectedDepartment && <InventoryPage embedded departmentName={selectedDepartment.name} roomName={selectedDashboardRoom?.name} />}
+    {isDepartmentDashboard && selectedDepartment && <Suspense fallback={<div role="status">Loading inventory...</div>}><InventoryPage embedded departmentName={selectedDepartment.name} roomName={selectedDashboardRoom?.name} /></Suspense>}
     {isDepartmentDashboard ? <DepartmentHistory events={data?.departmentHistory ?? []} /> : <RecentItems t={t} items={data?.recentItems ?? []} onOpenItem={openItemDetails} />}
   </div>;
 }
@@ -209,7 +221,30 @@ function RoomFilter({ value, rooms, label, allLabel, noneLabel, onChange }: { va
 }
 
 function Health({ data, total, t }: { data: any[]; total: number; t: T }) { return <Card className="flex h-44 min-w-0 flex-col overflow-hidden border-slate-200/90 bg-white shadow-sm"><CardHeader className="px-5 pb-0 pt-3.5"><CardTitle className="text-sm font-semibold tracking-tight text-slate-600">{t("inventoryHealth")}</CardTitle></CardHeader><CardContent className="flex h-[132px] items-center justify-center px-4 pb-3 pt-0">{total ? <div className="flex h-28 w-28 items-center justify-center rounded-full bg-slate-50 p-1.5 shadow-inner"><div className="h-[104px] w-[104px]"><ResponsiveContainer><PieChart><Pie data={data} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="90%" paddingAngle={2} stroke="none">{data.map((row) => <Cell key={row.name} fill={row.color} />)}</Pie><Tooltip formatter={(value: any, name: any) => [`${value} ${t("items")}`, name]} /></PieChart></ResponsiveContainer></div></div> : <div className="h-24 w-24 rounded-full border-[10px] border-slate-100" />}</CardContent></Card>; }
-function Items({ data, page, setPage, t, onOpenItem }: any) { const name = data?.selectedDepartment?.name; return <Card className={`min-w-0 overflow-hidden border-2 shadow-sm ${name ? "border-blue-400 ring-2 ring-blue-100" : "border-slate-200"}`}><CardHeader className="pb-3"><CardTitle className="text-base">{name ? `Department items - ${name}` : "Department items"}</CardTitle><p className={`text-xs font-medium ${name ? "text-blue-700" : "text-slate-500"}`}>{name ? t("selectedDepartment") : "Choose a department from the chart or filter to view its items."}</p></CardHeader><CardContent className="px-4 pb-4 pt-0"><div className="max-h-[240px] overflow-auto"><table className="w-full min-w-[520px] table-fixed text-xs"><thead className="sticky top-0 bg-white text-left text-slate-500"><tr>{["ID", t("item"), t("available"), t("inUse"), t("damaged"), t("total")].map((heading) => <th key={heading} className="border-b px-2 py-2">{heading}</th>)}</tr></thead><tbody>{(data?.items ?? []).map((item: any) => <tr key={item.itemId} tabIndex={0} onClick={() => onOpenItem(item.itemName)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpenItem(item.itemName); } }} className="cursor-pointer border-b transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"><td className="px-2 py-2.5 font-mono text-slate-500">{item.itemCode}</td><td className="max-w-32 truncate px-2 py-2.5 font-medium">{item.itemName}</td><td className="px-2 text-green-700">{number(item.available)}</td><td className="px-2 text-amber-700">{number(item.inUse)}</td><td className="px-2 text-red-700">{number(item.damagedMaintenance)}</td><td className="px-2 font-semibold text-slate-700">{number(item.total)}</td></tr>)}</tbody></table></div>{!(data?.items?.length) && <p className="py-8 text-center text-sm text-slate-500">{name ? t("noItemRecords") : "No department selected."}</p>}{number(data?.pagination?.totalPages) > 1 && <div className="mt-3 flex items-center justify-end gap-2"><Button variant="outline" size="icon" disabled={page <= 1} onClick={() => setPage(page - 1)}><ChevronLeft className="h-4 w-4" /></Button><span className="text-xs text-slate-500">{t("page")} {data?.pagination?.page ?? 1} {t("of")} {data?.pagination?.totalPages ?? 0}</span><Button variant="outline" size="icon" disabled={page >= number(data?.pagination?.totalPages)} onClick={() => setPage(page + 1)}><ChevronRight className="h-4 w-4" /></Button></div>}</CardContent></Card>; }
+function Items({ data, page, setPage, t, onOpenItem }: any) {
+  const name = data?.selectedDepartment?.name;
+  const totals = data?.statusTotals ?? { available: 0, inUse: 0, damagedMaintenance: 0, total: 0 };
+  return <Card className={`min-w-0 overflow-hidden border-2 shadow-sm ${name ? "border-blue-400 ring-2 ring-blue-100" : "border-slate-200"}`}>
+    <CardHeader className="pb-3">
+      <div className="flex items-start justify-between gap-3">
+        <div><CardTitle className="text-base">{name ? `Department items - ${name}` : "Department items"}</CardTitle><p className={`mt-1 text-xs font-medium ${name ? "text-blue-700" : "text-slate-500"}`}>{name ? t("selectedDepartment") : "Choose a department from the chart or filter to view its items."}</p></div>
+        {name && <div className="shrink-0 rounded-lg bg-blue-50 px-3 py-2 text-right"><p className="text-[11px] font-medium text-blue-700">Department total</p><p className="text-lg font-bold leading-none text-blue-950">{number(data?.totalPhysicalUnits)}</p></div>}
+      </div>
+    </CardHeader>
+    <CardContent className="px-4 pb-4 pt-0">
+      <div className="max-h-[240px] overflow-auto">
+        <table className="w-full min-w-[460px] table-fixed text-xs">
+          <colgroup><col className="w-[12%]" /><col className="w-[32%]" /><col className="w-[14%]" /><col className="w-[14%]" /><col className="w-[14%]" /><col className="w-[14%]" /></colgroup>
+          <thead className="sticky top-0 bg-white text-left text-slate-500"><tr>{["ID", t("item"), t("available"), t("inUse"), t("damaged"), t("total")].map((heading, index) => <th key={heading} className={`border-b px-1.5 py-2 ${index > 1 ? "text-right" : ""}`}>{heading}</th>)}</tr></thead>
+          <tbody>{(data?.items ?? []).map((item: any) => <tr key={item.itemId} tabIndex={0} onClick={() => onOpenItem(item.itemName)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpenItem(item.itemName); } }} className="cursor-pointer border-b transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none"><td className="truncate px-1.5 py-2.5 font-mono text-slate-500">{item.itemCode}</td><td className="truncate px-1.5 py-2.5 font-medium" title={item.itemName}>{item.itemName}</td><td className="px-1.5 text-right text-green-700">{number(item.available)}</td><td className="px-1.5 text-right text-amber-700">{number(item.inUse)}</td><td className="px-1.5 text-right text-red-700">{number(item.damagedMaintenance)}</td><td className="px-1.5 text-right font-semibold text-slate-700">{number(item.total)}</td></tr>)}</tbody>
+          {name && <tfoot className="sticky bottom-0 bg-slate-50 font-semibold text-slate-800"><tr><td colSpan={2} className="border-t px-1.5 py-2">Department total</td><td className="border-t px-1.5 text-right text-green-700">{number(totals.available)}</td><td className="border-t px-1.5 text-right text-amber-700">{number(totals.inUse)}</td><td className="border-t px-1.5 text-right text-red-700">{number(totals.damagedMaintenance)}</td><td className="border-t px-1.5 text-right">{number(totals.total)}</td></tr></tfoot>}
+        </table>
+      </div>
+      {!(data?.items?.length) && <p className="py-8 text-center text-sm text-slate-500">{name ? t("noItemRecords") : "No department selected."}</p>}
+      {number(data?.pagination?.totalPages) > 1 && <div className="mt-3 flex items-center justify-end gap-2"><Button variant="outline" size="icon" disabled={page <= 1} onClick={() => setPage(page - 1)}><ChevronLeft className="h-4 w-4" /></Button><span className="text-xs text-slate-500">{t("page")} {data?.pagination?.page ?? 1} {t("of")} {data?.pagination?.totalPages ?? 0}</span><Button variant="outline" size="icon" disabled={page >= number(data?.pagination?.totalPages)} onClick={() => setPage(page + 1)}><ChevronRight className="h-4 w-4" /></Button></div>}
+    </CardContent>
+  </Card>;
+}
 function DepartmentAxisTick({ x, y, payload, index, departments, onSelect }: any) { const full = String(payload?.value ?? ""); const label = full.length > 10 ? `${full.slice(0, 10)}...` : full; const departmentId = departments?.find((department: any) => department.departmentName === full)?.departmentId ?? departments?.[index]?.departmentId; return <text x={x} y={y} dy={16} textAnchor="middle" fill="#64748b" fontSize={11} className="cursor-pointer" onClick={() => onSelect(departmentId)}><title>{full}</title>{label}</text>; }
-function DepartmentTooltip({ active, payload, label }: any) { if (!active || !payload?.length) return null; return <div className="max-w-48 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs shadow-md"><p className="mb-1 truncate font-semibold text-slate-800" title={String(label)}>{label}</p>{payload.filter((entry: any) => entry.value !== undefined).map((entry: any) => <p key={entry.name} className="flex justify-between gap-4 py-0.5 text-slate-600"><span>{entry.name}</span><strong className="text-slate-900">{number(entry.value)}</strong></p>)}</div>; }
+function DepartmentTooltip({ active, payload, label }: any) { if (!active || !payload?.length) return null; const total = number(payload[0]?.payload?.total); return <div className="max-w-48 rounded-md border border-slate-200 bg-white px-3 py-2 text-xs shadow-md"><p className="mb-1 truncate font-semibold text-slate-800" title={String(label)}>{label}</p>{payload.filter((entry: any) => entry.value !== undefined).map((entry: any) => <p key={entry.name} className="flex justify-between gap-4 py-0.5 text-slate-600"><span>{entry.name}</span><strong className="text-slate-900">{number(entry.value)}</strong></p>)}<p className="mt-1 flex justify-between gap-4 border-t border-slate-200 pt-1 font-semibold text-slate-800"><span>Total</span><strong>{total}</strong></p></div>; }
 function RecentItems({ items, t, onOpenItem }: { items: any[]; t: T; onOpenItem: (itemName: string) => void }) { return <Card className="overflow-hidden border-slate-200 shadow-sm"><CardHeader className="flex-row items-center justify-between"><CardTitle className="text-base">{t("recentlyAddedItems")}</CardTitle><a href="/inventory" className="text-sm font-semibold text-blue-700 hover:underline">{t("viewAll")}</a></CardHeader><CardContent className="p-0"><div className="overflow-x-auto"><table className="w-full min-w-[640px] text-sm"><thead className="border-y bg-slate-50 text-left text-xs text-slate-500"><tr>{[t("itemId"), t("itemName"), t("image"), t("quantity"), t("dateAdded")].map((heading) => <th key={heading} className="px-4 py-3 font-medium">{heading}</th>)}</tr></thead><tbody>{items.map((item) => <tr key={item.itemId} tabIndex={0} onClick={() => onOpenItem(item.itemName)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpenItem(item.itemName); } }} className="cursor-pointer border-b transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none last:border-0"><td className="px-4 py-3 font-mono text-xs text-slate-600">{item.itemCode}</td><td className="px-4 py-3 font-medium">{item.itemName}</td><td className="px-4 py-2"><img className="h-10 w-12 rounded-md border border-slate-100 object-cover" src={item.imageUrl ? API + item.imageUrl : "/favicon.svg"} alt="" loading="lazy" decoding="async" onError={(event) => { event.currentTarget.src = "/favicon.svg"; }} /></td><td className="px-4 py-3 font-medium">{number(item.quantity)}</td><td className="px-4 py-3 text-slate-600">{item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "-"}</td></tr>)}</tbody></table></div>{!items.length && <p className="py-8 text-center text-sm text-slate-500">{t("noRecentItems")}</p>}</CardContent></Card>; }

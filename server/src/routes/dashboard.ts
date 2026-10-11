@@ -60,7 +60,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
         activeDepartmentId ? prisma.department.findUnique({ where: { department_id: activeDepartmentId } }) : null,
         categoryId ? prisma.category.findUnique({ where: { category_id: categoryId } }) : null,
         roomId ? prisma.room.findUnique({ where: { room_id: roomId } }) : null,
-        prisma.item_detail.findMany({ distinct: ["status"], select: { status: true }, orderBy: { status: "asc" } }),
+        prisma.item_detail.groupBy({ by: ["status"], orderBy: { status: "asc" } }),
       ]);
       if (academicYearId && !year) return res.status(400).json({ ok: false, message: "Unknown academic year" });
       if (departmentId && !department) return res.status(400).json({ ok: false, message: "Unknown department" });
@@ -81,8 +81,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
       const selectedDepartmentId = activeDepartmentId;
       const departmentItemsWhere = selectedDepartmentId ? { current_department_id: selectedDepartmentId } : undefined;
       const includeRentalLaptops = req.auth?.role.code === "LAPTOP_RENTAL" && Boolean(scopedDepartmentId);
-      const [totalItems, statusCounts, departmentCounts, itemGroups, rentalLaptopStatusCounts, rentalLaptopQuantity, academicYears, departments, categories, rooms, recentItems, departmentHistoryData] = await Promise.all([
-        prisma.item_detail.count({ where }),
+      const [statusCounts, departmentCounts, itemGroups, rentalLaptopStatusCounts, rentalLaptopQuantity, academicYears, departments, categories, rooms, recentItems, departmentHistoryData] = await Promise.all([
         prisma.item_detail.groupBy({ by: ["status"], where, _count: { _all: true } }),
         prisma.item_detail.groupBy({ by: ["current_department_id", "status"], where, _count: { _all: true } }),
         departmentItemsWhere ? prisma.item_detail.groupBy({ by: ["item_id", "status"], where: departmentItemsWhere, _count: { _all: true } }) : [],
@@ -94,7 +93,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
         prisma.room.findMany({ where: scopedDepartmentId ? { department_id: scopedDepartmentId } : undefined, select: { room_id: true, department_id: true, building_name: true }, orderBy: { building_name: "asc" } }),
         prisma.item.findMany({ where: scopedDepartmentId ? { item_detail: { some: { current_department_id: scopedDepartmentId } } } : undefined, take: recentItemsLimit, orderBy: { created_at: "desc" }, include: { category: { select: { category_name: true } }, _count: { select: { item_detail: true } } } }),
         departmentId ? Promise.all([
-          prisma.item_detail.findMany({ where: { current_department_id: departmentId }, take: recentItemsLimit, orderBy: { created_at: "desc" }, include: { item: { select: { item_name: true } } } }),
+          prisma.item_detail.findMany({ where: { current_department_id: departmentId }, take: recentItemsLimit, orderBy: { created_at: "desc" }, select: { detail_code: true, created_at: true, item: { select: { item_name: true } } } }),
           prisma.transfer.findMany({
             where: { OR: [{ from_department_id: departmentId }, { to_department_id: departmentId }] },
             take: recentItemsLimit,
@@ -106,7 +105,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
               room_transfer_to_room_idToroom: { select: { building_name: true } },
               transfer_item: {
                 include: {
-                  item_detail: { include: { item: { select: { item_name: true } } } },
+                  item_detail: { select: { item: { select: { item_name: true } } } },
                 },
               },
             },
@@ -127,8 +126,9 @@ export function createDashboardRouter(prisma: PrismaLike) {
       const combinedDepartmentCounts = includeRentalLaptops
         ? [...departmentCounts, ...rentalLaptopStatusCounts.map((entry: any) => ({ ...entry, current_department_id: scopedDepartmentId }))]
         : departmentCounts;
-      const summary = { totalItems: totalItems + externallyLocatedLaptopQuantity, laptopQuantity: rentalLaptopQuantity, available: 0, inUse: 0, damagedMaintenance: 0 };
+      const summary = { totalItems: 0, laptopQuantity: rentalLaptopQuantity, available: 0, inUse: 0, damagedMaintenance: 0 };
       for (const entry of combinedStatusCounts) {
+        summary.totalItems += entry._count._all;
         summary[statusBucket(entry.status)] += entry._count._all;
       }
       // A count of item_detail rows is the source of truth for physical units.
@@ -177,7 +177,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
       }
       const ids = [...itemTotals.keys()]; const totalItemRecords = ids.length;
       const pageIds = ids.slice((page - 1) * limit, page * limit);
-      const catalogue = pageIds.length ? await prisma.item.findMany({ where: { item_id: { in: pageIds } }, include: { category: { select: { category_name: true } } } }) : [];
+      const catalogue = pageIds.length ? await prisma.item.findMany({ where: { item_id: { in: pageIds } }, select: { item_id: true, item_code: true, item_name: true, category: { select: { category_name: true } } } }) : [];
       const itemById = new Map(catalogue.map((item: any) => [item.item_id, item]));
       const pagedItems = pageIds.map((id) => { const item = itemById.get(id) as any; const totals = itemTotals.get(id); return { itemId: id, itemCode: item?.item_code ?? id, itemName: item?.item_name ?? "Unknown item", category: item?.category?.category_name ?? "Uncategorised", ...totals }; });
 
@@ -194,7 +194,7 @@ export function createDashboardRouter(prisma: PrismaLike) {
           return { type: received ? "Transfer received" : "Transfer sent", name: itemNames.join(", ") || transfer.transfer_code, detail: `${fromLocation} → ${toLocation}`, quantity: transfer.transfer_item.length, date: transfer.transfer_date };
         }),
       ].sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, recentItemsLimit);
-      res.json({ ok: true, summary: { ...summary, availablePercentage: pct(summary.available), inUsePercentage: pct(summary.inUse), damagedMaintenancePercentage: pct(summary.damagedMaintenance) }, inventoryHealth: { healthPercentage: pct(summary.available), available: summary.available, inUse: summary.inUse, damagedMaintenance: summary.damagedMaintenance, total: summary.totalItems }, departmentOverview: orderedOverview, departmentItems: { selectedDepartment: selectedDepartmentId ? { id: selectedDepartmentId, name: activeDepartment?.department_name } : null, totalPhysicalUnits: selectedOverview?.total ?? 0, items: pagedItems, pagination: { page, limit, totalItems: totalItemRecords, totalPages: Math.ceil(totalItemRecords / limit) } }, recentItems: recentItems.map((item: any) => ({ itemId: item.item_id, itemCode: item.item_code, itemName: item.item_name, category: item.category.category_name, imageUrl: item.image_url, quantity: item._count.item_detail, createdAt: item.created_at })), departmentHistory, filterOptions: { academicYears: academicYears.map((y: any) => ({ id: y.budget_year_id, name: y.year_name })), departments: departments.map((d: any) => ({ id: d.department_id, name: d.department_name, code: d.department_code })), categories: categories.map((c: any) => ({ id: c.category_id, name: c.category_name })), rooms: rooms.map((r: any) => ({ id: r.room_id, departmentId: r.department_id, name: r.building_name ?? "Room number not assigned" })), statuses: statuses.map((s: any) => s.status) } });
+      res.json({ ok: true, summary: { ...summary, availablePercentage: pct(summary.available), inUsePercentage: pct(summary.inUse), damagedMaintenancePercentage: pct(summary.damagedMaintenance) }, inventoryHealth: { healthPercentage: pct(summary.available), available: summary.available, inUse: summary.inUse, damagedMaintenance: summary.damagedMaintenance, total: summary.totalItems }, departmentOverview: orderedOverview, departmentItems: { selectedDepartment: selectedDepartmentId ? { id: selectedDepartmentId, name: activeDepartment?.department_name } : null, totalPhysicalUnits: selectedOverview?.total ?? 0, statusTotals: { available: selectedOverview?.available ?? 0, inUse: selectedOverview?.inUse ?? 0, damagedMaintenance: selectedOverview?.damagedMaintenance ?? 0, total: selectedOverview?.total ?? 0 }, items: pagedItems, pagination: { page, limit, totalItems: totalItemRecords, totalPages: Math.ceil(totalItemRecords / limit) } }, recentItems: recentItems.map((item: any) => ({ itemId: item.item_id, itemCode: item.item_code, itemName: item.item_name, category: item.category.category_name, imageUrl: item.image_url, quantity: item._count.item_detail, createdAt: item.created_at })), departmentHistory, filterOptions: { academicYears: academicYears.map((y: any) => ({ id: y.budget_year_id, name: y.year_name })), departments: departments.map((d: any) => ({ id: d.department_id, name: d.department_name, code: d.department_code })), categories: categories.map((c: any) => ({ id: c.category_id, name: c.category_name })), rooms: rooms.map((r: any) => ({ id: r.room_id, departmentId: r.department_id, name: r.building_name ?? "Room number not assigned" })), statuses: statuses.map((s: any) => s.status) } });
     } catch (error) {
       const message = error instanceof Error && error.message.startsWith("Invalid") ? error.message : "Unable to load dashboard overview";
       res.status(message.startsWith("Invalid") ? 400 : 500).json({ ok: false, message });

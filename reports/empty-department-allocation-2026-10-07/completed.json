@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-10-07T02:48:34.611Z",
+  "apply": true,
+  "store": {
+    "departmentId": 1,
+    "roomId": 1
+  },
+  "zeroInventoryDepartments": [
+    {
+      "id": 2,
+      "name": "Faculty of Information Science"
+    },
+    {
+      "id": 3,
+      "name": "Faculty of Computer Science"
+    },
+    {
+      "id": 4,
+      "name": "Faculty of Information Science(FCS)"
+    },
+    {
+      "id": 11,
+      "name": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "id": 20,
+      "name": "Faculty of Computing (FC)"
+    },
+    {
+      "id": 21,
+      "name": "Department of Student Affairs"
+    },
+    {
+      "id": 22,
+      "name": "Chemistry Laboratory"
+    },
+    {
+      "id": 23,
+      "name": "Data Center"
+    },
+    {
+      "id": 24,
+      "name": "Rector Office"
+    },
+    {
+      "id": 25,
+      "name": "Pro-Rector Office"
+    },
+    {
+      "id": 26,
+      "name": "Robotics Lab"
+    },
+    {
+      "id": 27,
+      "name": "Computer Lab"
+    },
+    {
+      "id": 28,
+      "name": "Arduino Lab"
+    },
+    {
+      "id": 29,
+      "name": "Electric Circuit Lab"
+    },
+    {
+      "id": 30,
+      "name": "Department of Admin"
+    },
+    {
+      "id": 31,
+      "name": "Department of Finance"
+    },
+    {
+      "id": 32,
+      "name": "Digital Design Lab"
+    }
+  ],
+  "destinationRooms": 20,
+  "plannedItems": 292,
+  "movedByDepartment": [
+    {
+      "departmentId": 2,
+      "department": "Faculty of Information Science",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 3,
+      "department": "Faculty of Computer Science",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 11,
+      "department": "Information Technology Supporting and Maintainance",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 20,
+      "department": "Faculty of Computing (FC)",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 21,
+      "department": "Department of Student Affairs",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 22,
+      "department": "Chemistry Laboratory",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 23,
+      "department": "Data Center",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 24,
+      "department": "Rector Office",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 25,
+      "department": "Pro-Rector Office",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 26,
+      "department": "Robotics Lab",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 27,
+      "department": "Computer Lab",
+      "itemCount": 36
+    },
+    {
+      "departmentId": 28,
+      "department": "Arduino Lab",
+      "itemCount": 36
+    },
+    {
+      "departmentId": 29,
+      "department": "Electric Circuit Lab",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 30,
+      "department": "Department of Admin",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 31,
+      "department": "Department of Finance",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 32,
+      "department": "Digital Design Lab",
+      "itemCount": 54
+    }
+  ],
+  "skipped": [
+    {
+      "departmentId": 4,
+      "department": "Faculty of Information Science(FCS)",
+      "reason": "No active room is configured"
+    }
+  ],
+  "completedAt": "2026-10-07T02:48:34.907Z",
+  "transfers": 20,
+  "backup": "C:\\Users\\USER\\AppData\\Local\\Temp\\miit-inventory-backups\\empty-department-allocation-1791341314616.json"
+}

@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-10-07T03:13:20.573Z",
+  "apply": true,
+  "department": {
+    "id": 17,
+    "name": "Classroom"
+  },
+  "store": {
+    "departmentId": 1,
+    "roomId": 1
+  },
+  "rooms": [
+    {
+      "id": 23,
+      "name": "201"
+    },
+    {
+      "id": 24,
+      "name": "202"
+    },
+    {
+      "id": 25,
+      "name": "203"
+    },
+    {
+      "id": 29,
+      "name": "208"
+    },
+    {
+      "id": 30,
+      "name": "209"
+    },
+    {
+      "id": 31,
+      "name": "210"
+    },
+    {
+      "id": 33,
+      "name": "301"
+    },
+    {
+      "id": 34,
+      "name": "302"
+    },
+    {
+      "id": 35,
+      "name": "303"
+    },
+    {
+      "id": 36,
+      "name": "304"
+    },
+    {
+      "id": 43,
+      "name": "314"
+    },
+    {
+      "id": 44,
+      "name": "315"
+    }
+  ],
+  "itemsPerRoom": 14,
+  "plannedItems": 168,
+  "skippedUnnumberedRooms": 0,
+  "completedAt": "2026-10-07T03:13:20.767Z",
+  "transfers": 12,
+  "backup": "C:\\Users\\USER\\AppData\\Local\\Temp\\miit-inventory-backups\\classroom-allocation-1791342800579.json"
+}

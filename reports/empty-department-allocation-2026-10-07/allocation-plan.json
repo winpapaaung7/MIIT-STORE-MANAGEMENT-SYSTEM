@@ -1,0 +1,2799 @@
+{
+  "generatedAt": "2026-10-07T02:48:34.611Z",
+  "apply": true,
+  "store": {
+    "departmentId": 1,
+    "roomId": 1
+  },
+  "zeroInventoryDepartments": [
+    {
+      "id": 2,
+      "name": "Faculty of Information Science"
+    },
+    {
+      "id": 3,
+      "name": "Faculty of Computer Science"
+    },
+    {
+      "id": 4,
+      "name": "Faculty of Information Science(FCS)"
+    },
+    {
+      "id": 11,
+      "name": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "id": 20,
+      "name": "Faculty of Computing (FC)"
+    },
+    {
+      "id": 21,
+      "name": "Department of Student Affairs"
+    },
+    {
+      "id": 22,
+      "name": "Chemistry Laboratory"
+    },
+    {
+      "id": 23,
+      "name": "Data Center"
+    },
+    {
+      "id": 24,
+      "name": "Rector Office"
+    },
+    {
+      "id": 25,
+      "name": "Pro-Rector Office"
+    },
+    {
+      "id": 26,
+      "name": "Robotics Lab"
+    },
+    {
+      "id": 27,
+      "name": "Computer Lab"
+    },
+    {
+      "id": 28,
+      "name": "Arduino Lab"
+    },
+    {
+      "id": 29,
+      "name": "Electric Circuit Lab"
+    },
+    {
+      "id": 30,
+      "name": "Department of Admin"
+    },
+    {
+      "id": 31,
+      "name": "Department of Finance"
+    },
+    {
+      "id": 32,
+      "name": "Digital Design Lab"
+    }
+  ],
+  "destinationRooms": 20,
+  "plannedItems": 292,
+  "movedByDepartment": [
+    {
+      "departmentId": 2,
+      "department": "Faculty of Information Science",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 3,
+      "department": "Faculty of Computer Science",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 11,
+      "department": "Information Technology Supporting and Maintainance",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 20,
+      "department": "Faculty of Computing (FC)",
+      "itemCount": 14
+    },
+    {
+      "departmentId": 21,
+      "department": "Department of Student Affairs",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 22,
+      "department": "Chemistry Laboratory",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 23,
+      "department": "Data Center",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 24,
+      "department": "Rector Office",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 25,
+      "department": "Pro-Rector Office",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 26,
+      "department": "Robotics Lab",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 27,
+      "department": "Computer Lab",
+      "itemCount": 36
+    },
+    {
+      "departmentId": 28,
+      "department": "Arduino Lab",
+      "itemCount": 36
+    },
+    {
+      "departmentId": 29,
+      "department": "Electric Circuit Lab",
+      "itemCount": 18
+    },
+    {
+      "departmentId": 30,
+      "department": "Department of Admin",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 31,
+      "department": "Department of Finance",
+      "itemCount": 10
+    },
+    {
+      "departmentId": 32,
+      "department": "Digital Design Lab",
+      "itemCount": 54
+    }
+  ],
+  "skipped": [
+    {
+      "departmentId": 4,
+      "department": "Faculty of Information Science(FCS)",
+      "reason": "No active room is configured"
+    }
+  ],
+  "moves": [
+    {
+      "itemDetailId": 2154,
+      "detailCode": "0001-000185",
+      "itemId": "0001",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 5,
+      "detailCode": "0002-000001",
+      "itemId": "0002",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 2556,
+      "detailCode": "0003-000118",
+      "itemId": "0003",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 53,
+      "detailCode": "0005-000014",
+      "itemId": "0005",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 3518,
+      "detailCode": "0007-000114",
+      "itemId": "0007",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12745,
+      "detailCode": "0008-000332",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12746,
+      "detailCode": "0008-000333",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12747,
+      "detailCode": "0008-000334",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12748,
+      "detailCode": "0008-000335",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12749,
+      "detailCode": "0008-000336",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 12750,
+      "detailCode": "0008-000337",
+      "itemId": "0008",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 4256,
+      "detailCode": "0011-000143",
+      "itemId": "0011",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 5278,
+      "detailCode": "0015-000195",
+      "itemId": "0015",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 5738,
+      "detailCode": "0017-000172",
+      "itemId": "0017",
+      "roomId": 49,
+      "departmentId": 2,
+      "room": "Room number not assigned",
+      "department": "Faculty of Information Science"
+    },
+    {
+      "itemDetailId": 2155,
+      "detailCode": "0001-000186",
+      "itemId": "0001",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 7,
+      "detailCode": "0002-000003",
+      "itemId": "0002",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 2557,
+      "detailCode": "0003-000119",
+      "itemId": "0003",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 54,
+      "detailCode": "0005-000015",
+      "itemId": "0005",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 3534,
+      "detailCode": "0007-000130",
+      "itemId": "0007",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12751,
+      "detailCode": "0008-000338",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12752,
+      "detailCode": "0008-000339",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12753,
+      "detailCode": "0008-000340",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12754,
+      "detailCode": "0008-000341",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12755,
+      "detailCode": "0008-000342",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 12756,
+      "detailCode": "0008-000343",
+      "itemId": "0008",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 4257,
+      "detailCode": "0011-000144",
+      "itemId": "0011",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 5294,
+      "detailCode": "0015-000211",
+      "itemId": "0015",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 5754,
+      "detailCode": "0017-000188",
+      "itemId": "0017",
+      "roomId": 50,
+      "departmentId": 3,
+      "room": "Room number not assigned",
+      "department": "Faculty of Computer Science"
+    },
+    {
+      "itemDetailId": 2156,
+      "detailCode": "0001-000187",
+      "itemId": "0001",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 9,
+      "detailCode": "0002-000005",
+      "itemId": "0002",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 2558,
+      "detailCode": "0003-000120",
+      "itemId": "0003",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 55,
+      "detailCode": "0005-000016",
+      "itemId": "0005",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 3535,
+      "detailCode": "0007-000131",
+      "itemId": "0007",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 4056,
+      "detailCode": "0010-000178",
+      "itemId": "0010",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 4057,
+      "detailCode": "0010-000179",
+      "itemId": "0010",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 4258,
+      "detailCode": "0011-000145",
+      "itemId": "0011",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 5295,
+      "detailCode": "0015-000212",
+      "itemId": "0015",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 5755,
+      "detailCode": "0017-000189",
+      "itemId": "0017",
+      "roomId": 53,
+      "departmentId": 11,
+      "room": "Room number not assigned",
+      "department": "Information Technology Supporting and Maintainance"
+    },
+    {
+      "itemDetailId": 2157,
+      "detailCode": "0001-000188",
+      "itemId": "0001",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 10,
+      "detailCode": "0002-000006",
+      "itemId": "0002",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 2574,
+      "detailCode": "0003-000136",
+      "itemId": "0003",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 3034,
+      "detailCode": "0005-000117",
+      "itemId": "0005",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 3536,
+      "detailCode": "0007-000132",
+      "itemId": "0007",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12757,
+      "detailCode": "0008-000344",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12758,
+      "detailCode": "0008-000345",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12759,
+      "detailCode": "0008-000346",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12760,
+      "detailCode": "0008-000347",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12761,
+      "detailCode": "0008-000348",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 12762,
+      "detailCode": "0008-000349",
+      "itemId": "0008",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 4274,
+      "detailCode": "0011-000161",
+      "itemId": "0011",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 5296,
+      "detailCode": "0015-000213",
+      "itemId": "0015",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 5756,
+      "detailCode": "0017-000190",
+      "itemId": "0017",
+      "roomId": 17,
+      "departmentId": 20,
+      "room": "101",
+      "department": "Faculty of Computing (FC)"
+    },
+    {
+      "itemDetailId": 2158,
+      "detailCode": "0001-000189",
+      "itemId": "0001",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 11,
+      "detailCode": "0002-000007",
+      "itemId": "0002",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 2575,
+      "detailCode": "0003-000137",
+      "itemId": "0003",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 3035,
+      "detailCode": "0005-000118",
+      "itemId": "0005",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 3537,
+      "detailCode": "0007-000133",
+      "itemId": "0007",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 4058,
+      "detailCode": "0010-000180",
+      "itemId": "0010",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 4074,
+      "detailCode": "0010-000196",
+      "itemId": "0010",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 4275,
+      "detailCode": "0011-000162",
+      "itemId": "0011",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 5297,
+      "detailCode": "0015-000214",
+      "itemId": "0015",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 5757,
+      "detailCode": "0017-000191",
+      "itemId": "0017",
+      "roomId": 19,
+      "departmentId": 21,
+      "room": "103",
+      "department": "Department of Student Affairs"
+    },
+    {
+      "itemDetailId": 2174,
+      "detailCode": "0001-000205",
+      "itemId": "0001",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12,
+      "detailCode": "0002-000008",
+      "itemId": "0002",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 2576,
+      "detailCode": "0003-000138",
+      "itemId": "0003",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 3036,
+      "detailCode": "0005-000119",
+      "itemId": "0005",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 3538,
+      "detailCode": "0007-000134",
+      "itemId": "0007",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12763,
+      "detailCode": "0008-000350",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12764,
+      "detailCode": "0008-000351",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12765,
+      "detailCode": "0008-000352",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12766,
+      "detailCode": "0008-000353",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12767,
+      "detailCode": "0008-000354",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12768,
+      "detailCode": "0008-000355",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12769,
+      "detailCode": "0008-000356",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 12770,
+      "detailCode": "0008-000357",
+      "itemId": "0008",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 239,
+      "detailCode": "0013-000008",
+      "itemId": "0013",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 249,
+      "detailCode": "0014-000008",
+      "itemId": "0014",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 5298,
+      "detailCode": "0015-000215",
+      "itemId": "0015",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 5314,
+      "detailCode": "0015-000231",
+      "itemId": "0015",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 5758,
+      "detailCode": "0017-000192",
+      "itemId": "0017",
+      "roomId": 20,
+      "departmentId": 22,
+      "room": "104",
+      "department": "Chemistry Laboratory"
+    },
+    {
+      "itemDetailId": 2175,
+      "detailCode": "0001-000206",
+      "itemId": "0001",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 13,
+      "detailCode": "0002-000009",
+      "itemId": "0002",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 2577,
+      "detailCode": "0003-000139",
+      "itemId": "0003",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 3037,
+      "detailCode": "0005-000120",
+      "itemId": "0005",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 3554,
+      "detailCode": "0007-000150",
+      "itemId": "0007",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 4075,
+      "detailCode": "0010-000197",
+      "itemId": "0010",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 4076,
+      "detailCode": "0010-000198",
+      "itemId": "0010",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 4276,
+      "detailCode": "0011-000163",
+      "itemId": "0011",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 5315,
+      "detailCode": "0015-000232",
+      "itemId": "0015",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 5774,
+      "detailCode": "0017-000208",
+      "itemId": "0017",
+      "roomId": 22,
+      "departmentId": 23,
+      "room": "106",
+      "department": "Data Center"
+    },
+    {
+      "itemDetailId": 2176,
+      "detailCode": "0001-000207",
+      "itemId": "0001",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 14,
+      "detailCode": "0002-000010",
+      "itemId": "0002",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 2578,
+      "detailCode": "0003-000140",
+      "itemId": "0003",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 3038,
+      "detailCode": "0005-000121",
+      "itemId": "0005",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 3555,
+      "detailCode": "0007-000151",
+      "itemId": "0007",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 4077,
+      "detailCode": "0010-000199",
+      "itemId": "0010",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 4078,
+      "detailCode": "0010-000200",
+      "itemId": "0010",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 4277,
+      "detailCode": "0011-000164",
+      "itemId": "0011",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 5316,
+      "detailCode": "0015-000233",
+      "itemId": "0015",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 5775,
+      "detailCode": "0017-000209",
+      "itemId": "0017",
+      "roomId": 27,
+      "departmentId": 24,
+      "room": "206",
+      "department": "Rector Office"
+    },
+    {
+      "itemDetailId": 2177,
+      "detailCode": "0001-000208",
+      "itemId": "0001",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 2314,
+      "detailCode": "0002-000111",
+      "itemId": "0002",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 2594,
+      "detailCode": "0003-000156",
+      "itemId": "0003",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 3054,
+      "detailCode": "0005-000137",
+      "itemId": "0005",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 3556,
+      "detailCode": "0007-000152",
+      "itemId": "0007",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 4094,
+      "detailCode": "0010-000216",
+      "itemId": "0010",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 4095,
+      "detailCode": "0010-000217",
+      "itemId": "0010",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 4278,
+      "detailCode": "0011-000165",
+      "itemId": "0011",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 5317,
+      "detailCode": "0015-000234",
+      "itemId": "0015",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 5776,
+      "detailCode": "0017-000210",
+      "itemId": "0017",
+      "roomId": 28,
+      "departmentId": 25,
+      "room": "207",
+      "department": "Pro-Rector Office"
+    },
+    {
+      "itemDetailId": 2178,
+      "detailCode": "0001-000209",
+      "itemId": "0001",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 2315,
+      "detailCode": "0002-000112",
+      "itemId": "0002",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 2595,
+      "detailCode": "0003-000157",
+      "itemId": "0003",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 3055,
+      "detailCode": "0005-000138",
+      "itemId": "0005",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 3557,
+      "detailCode": "0007-000153",
+      "itemId": "0007",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12771,
+      "detailCode": "0008-000358",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12772,
+      "detailCode": "0008-000359",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12773,
+      "detailCode": "0008-000360",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12774,
+      "detailCode": "0008-000361",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12775,
+      "detailCode": "0008-000362",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12776,
+      "detailCode": "0008-000363",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12777,
+      "detailCode": "0008-000364",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 12778,
+      "detailCode": "0008-000365",
+      "itemId": "0008",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 240,
+      "detailCode": "0013-000009",
+      "itemId": "0013",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 250,
+      "detailCode": "0014-000009",
+      "itemId": "0014",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 5318,
+      "detailCode": "0015-000235",
+      "itemId": "0015",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 5334,
+      "detailCode": "0015-000251",
+      "itemId": "0015",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 5777,
+      "detailCode": "0017-000211",
+      "itemId": "0017",
+      "roomId": 32,
+      "departmentId": 26,
+      "room": "212",
+      "department": "Robotics Lab"
+    },
+    {
+      "itemDetailId": 2194,
+      "detailCode": "0001-000225",
+      "itemId": "0001",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2316,
+      "detailCode": "0002-000113",
+      "itemId": "0002",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2596,
+      "detailCode": "0003-000158",
+      "itemId": "0003",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 3056,
+      "detailCode": "0005-000139",
+      "itemId": "0005",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 3558,
+      "detailCode": "0007-000154",
+      "itemId": "0007",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12779,
+      "detailCode": "0008-000366",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12780,
+      "detailCode": "0008-000367",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12781,
+      "detailCode": "0008-000368",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12782,
+      "detailCode": "0008-000369",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12783,
+      "detailCode": "0008-000370",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12784,
+      "detailCode": "0008-000371",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12785,
+      "detailCode": "0008-000372",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12786,
+      "detailCode": "0008-000373",
+      "itemId": "0008",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 241,
+      "detailCode": "0013-000010",
+      "itemId": "0013",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 251,
+      "detailCode": "0014-000010",
+      "itemId": "0014",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5335,
+      "detailCode": "0015-000252",
+      "itemId": "0015",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5336,
+      "detailCode": "0015-000253",
+      "itemId": "0015",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5778,
+      "detailCode": "0017-000212",
+      "itemId": "0017",
+      "roomId": 38,
+      "departmentId": 27,
+      "room": "306",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2195,
+      "detailCode": "0001-000226",
+      "itemId": "0001",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2317,
+      "detailCode": "0002-000114",
+      "itemId": "0002",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2597,
+      "detailCode": "0003-000159",
+      "itemId": "0003",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 3057,
+      "detailCode": "0005-000140",
+      "itemId": "0005",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 3574,
+      "detailCode": "0007-000170",
+      "itemId": "0007",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12787,
+      "detailCode": "0008-000374",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12788,
+      "detailCode": "0008-000375",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12789,
+      "detailCode": "0008-000376",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12790,
+      "detailCode": "0008-000377",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12791,
+      "detailCode": "0008-000378",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12792,
+      "detailCode": "0008-000379",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12793,
+      "detailCode": "0008-000380",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 12794,
+      "detailCode": "0008-000381",
+      "itemId": "0008",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 4714,
+      "detailCode": "0013-000111",
+      "itemId": "0013",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 252,
+      "detailCode": "0014-000011",
+      "itemId": "0014",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5337,
+      "detailCode": "0015-000254",
+      "itemId": "0015",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5338,
+      "detailCode": "0015-000255",
+      "itemId": "0015",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 5794,
+      "detailCode": "0017-000228",
+      "itemId": "0017",
+      "roomId": 39,
+      "departmentId": 27,
+      "room": "307",
+      "department": "Computer Lab"
+    },
+    {
+      "itemDetailId": 2196,
+      "detailCode": "0001-000227",
+      "itemId": "0001",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2318,
+      "detailCode": "0002-000115",
+      "itemId": "0002",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2598,
+      "detailCode": "0003-000160",
+      "itemId": "0003",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 3058,
+      "detailCode": "0005-000141",
+      "itemId": "0005",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 3575,
+      "detailCode": "0007-000171",
+      "itemId": "0007",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12795,
+      "detailCode": "0008-000382",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12796,
+      "detailCode": "0008-000383",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12797,
+      "detailCode": "0008-000384",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12798,
+      "detailCode": "0008-000385",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12799,
+      "detailCode": "0008-000386",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12800,
+      "detailCode": "0008-000387",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12801,
+      "detailCode": "0008-000388",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12802,
+      "detailCode": "0008-000389",
+      "itemId": "0008",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 4715,
+      "detailCode": "0013-000112",
+      "itemId": "0013",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 253,
+      "detailCode": "0014-000012",
+      "itemId": "0014",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5354,
+      "detailCode": "0015-000271",
+      "itemId": "0015",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5355,
+      "detailCode": "0015-000272",
+      "itemId": "0015",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5795,
+      "detailCode": "0017-000229",
+      "itemId": "0017",
+      "roomId": 40,
+      "departmentId": 28,
+      "room": "308",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2197,
+      "detailCode": "0001-000228",
+      "itemId": "0001",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2334,
+      "detailCode": "0002-000131",
+      "itemId": "0002",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2614,
+      "detailCode": "0003-000176",
+      "itemId": "0003",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 3074,
+      "detailCode": "0005-000157",
+      "itemId": "0005",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 3576,
+      "detailCode": "0007-000172",
+      "itemId": "0007",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12803,
+      "detailCode": "0008-000390",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12804,
+      "detailCode": "0008-000391",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12805,
+      "detailCode": "0008-000392",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12806,
+      "detailCode": "0008-000393",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12807,
+      "detailCode": "0008-000394",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12808,
+      "detailCode": "0008-000395",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12809,
+      "detailCode": "0008-000396",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 12810,
+      "detailCode": "0008-000397",
+      "itemId": "0008",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 4716,
+      "detailCode": "0013-000113",
+      "itemId": "0013",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 254,
+      "detailCode": "0014-000013",
+      "itemId": "0014",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5356,
+      "detailCode": "0015-000273",
+      "itemId": "0015",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5357,
+      "detailCode": "0015-000274",
+      "itemId": "0015",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 5796,
+      "detailCode": "0017-000230",
+      "itemId": "0017",
+      "roomId": 41,
+      "departmentId": 28,
+      "room": "310",
+      "department": "Arduino Lab"
+    },
+    {
+      "itemDetailId": 2198,
+      "detailCode": "0001-000229",
+      "itemId": "0001",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 2335,
+      "detailCode": "0002-000132",
+      "itemId": "0002",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 2615,
+      "detailCode": "0003-000177",
+      "itemId": "0003",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 3075,
+      "detailCode": "0005-000158",
+      "itemId": "0005",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 3577,
+      "detailCode": "0007-000173",
+      "itemId": "0007",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12811,
+      "detailCode": "0008-000398",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12812,
+      "detailCode": "0008-000399",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12813,
+      "detailCode": "0008-000400",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12814,
+      "detailCode": "0008-000401",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12815,
+      "detailCode": "0008-000402",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12816,
+      "detailCode": "0008-000403",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12817,
+      "detailCode": "0008-000404",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 12818,
+      "detailCode": "0008-000405",
+      "itemId": "0008",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 4717,
+      "detailCode": "0013-000114",
+      "itemId": "0013",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 255,
+      "detailCode": "0014-000014",
+      "itemId": "0014",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 5358,
+      "detailCode": "0015-000275",
+      "itemId": "0015",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 5374,
+      "detailCode": "0015-000291",
+      "itemId": "0015",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 5797,
+      "detailCode": "0017-000231",
+      "itemId": "0017",
+      "roomId": 42,
+      "departmentId": 29,
+      "room": "312",
+      "department": "Electric Circuit Lab"
+    },
+    {
+      "itemDetailId": 2214,
+      "detailCode": "0001-000245",
+      "itemId": "0001",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 2336,
+      "detailCode": "0002-000133",
+      "itemId": "0002",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 2616,
+      "detailCode": "0003-000178",
+      "itemId": "0003",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 3076,
+      "detailCode": "0005-000159",
+      "itemId": "0005",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 3578,
+      "detailCode": "0007-000174",
+      "itemId": "0007",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 4096,
+      "detailCode": "0010-000218",
+      "itemId": "0010",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 4097,
+      "detailCode": "0010-000219",
+      "itemId": "0010",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 4294,
+      "detailCode": "0011-000181",
+      "itemId": "0011",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 5375,
+      "detailCode": "0015-000292",
+      "itemId": "0015",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 5798,
+      "detailCode": "0017-000232",
+      "itemId": "0017",
+      "roomId": 54,
+      "departmentId": 30,
+      "room": "Room number not assigned",
+      "department": "Department of Admin"
+    },
+    {
+      "itemDetailId": 2215,
+      "detailCode": "0001-000246",
+      "itemId": "0001",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 2337,
+      "detailCode": "0002-000134",
+      "itemId": "0002",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 2617,
+      "detailCode": "0003-000179",
+      "itemId": "0003",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 3077,
+      "detailCode": "0005-000160",
+      "itemId": "0005",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 3594,
+      "detailCode": "0007-000190",
+      "itemId": "0007",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 4098,
+      "detailCode": "0010-000220",
+      "itemId": "0010",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 4114,
+      "detailCode": "0010-000236",
+      "itemId": "0010",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 4295,
+      "detailCode": "0011-000182",
+      "itemId": "0011",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 5376,
+      "detailCode": "0015-000293",
+      "itemId": "0015",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 5814,
+      "detailCode": "0017-000248",
+      "itemId": "0017",
+      "roomId": 55,
+      "departmentId": 31,
+      "room": "Room number not assigned",
+      "department": "Department of Finance"
+    },
+    {
+      "itemDetailId": 2216,
+      "detailCode": "0001-000247",
+      "itemId": "0001",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2338,
+      "detailCode": "0002-000135",
+      "itemId": "0002",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2618,
+      "detailCode": "0003-000180",
+      "itemId": "0003",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3078,
+      "detailCode": "0005-000161",
+      "itemId": "0005",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3595,
+      "detailCode": "0007-000191",
+      "itemId": "0007",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12819,
+      "detailCode": "0008-000406",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12820,
+      "detailCode": "0008-000407",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12821,
+      "detailCode": "0008-000408",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12822,
+      "detailCode": "0008-000409",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12823,
+      "detailCode": "0008-000410",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12824,
+      "detailCode": "0008-000411",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12825,
+      "detailCode": "0008-000412",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12826,
+      "detailCode": "0008-000413",
+      "itemId": "0008",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 4718,
+      "detailCode": "0013-000115",
+      "itemId": "0013",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 256,
+      "detailCode": "0014-000015",
+      "itemId": "0014",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5377,
+      "detailCode": "0015-000294",
+      "itemId": "0015",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5378,
+      "detailCode": "0015-000295",
+      "itemId": "0015",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5815,
+      "detailCode": "0017-000249",
+      "itemId": "0017",
+      "roomId": 46,
+      "departmentId": 32,
+      "room": "309",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2217,
+      "detailCode": "0001-000248",
+      "itemId": "0001",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2354,
+      "detailCode": "0002-000151",
+      "itemId": "0002",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2634,
+      "detailCode": "0003-000196",
+      "itemId": "0003",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3094,
+      "detailCode": "0005-000177",
+      "itemId": "0005",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3596,
+      "detailCode": "0007-000192",
+      "itemId": "0007",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12827,
+      "detailCode": "0008-000414",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12828,
+      "detailCode": "0008-000415",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12829,
+      "detailCode": "0008-000416",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12830,
+      "detailCode": "0008-000417",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12831,
+      "detailCode": "0008-000418",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12832,
+      "detailCode": "0008-000419",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12833,
+      "detailCode": "0008-000420",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12834,
+      "detailCode": "0008-000421",
+      "itemId": "0008",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 4734,
+      "detailCode": "0013-000131",
+      "itemId": "0013",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 257,
+      "detailCode": "0014-000016",
+      "itemId": "0014",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5394,
+      "detailCode": "0015-000311",
+      "itemId": "0015",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5395,
+      "detailCode": "0015-000312",
+      "itemId": "0015",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5816,
+      "detailCode": "0017-000250",
+      "itemId": "0017",
+      "roomId": 47,
+      "departmentId": 32,
+      "room": "311",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2218,
+      "detailCode": "0001-000249",
+      "itemId": "0001",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2355,
+      "detailCode": "0002-000152",
+      "itemId": "0002",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 2635,
+      "detailCode": "0003-000197",
+      "itemId": "0003",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3095,
+      "detailCode": "0005-000178",
+      "itemId": "0005",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 3597,
+      "detailCode": "0007-000193",
+      "itemId": "0007",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12835,
+      "detailCode": "0008-000422",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12836,
+      "detailCode": "0008-000423",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12837,
+      "detailCode": "0008-000424",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12838,
+      "detailCode": "0008-000425",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12839,
+      "detailCode": "0008-000426",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12840,
+      "detailCode": "0008-000427",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12841,
+      "detailCode": "0008-000428",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 12842,
+      "detailCode": "0008-000429",
+      "itemId": "0008",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 4735,
+      "detailCode": "0013-000132",
+      "itemId": "0013",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 258,
+      "detailCode": "0014-000017",
+      "itemId": "0014",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5396,
+      "detailCode": "0015-000313",
+      "itemId": "0015",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5397,
+      "detailCode": "0015-000314",
+      "itemId": "0015",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    },
+    {
+      "itemDetailId": 5817,
+      "detailCode": "0017-000251",
+      "itemId": "0017",
+      "roomId": 48,
+      "departmentId": 32,
+      "room": "313",
+      "department": "Digital Design Lab"
+    }
+  ]
+}

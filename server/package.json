@@ -25,7 +25,9 @@
     "check:auth-migration": "tsx src/scripts/check-auth-migration.ts",
     "verify:smtp": "tsx src/scripts/verify-smtp.ts",
     "reset:user-password": "tsx src/scripts/reset-user-password.ts",
-    "create:user": "tsx src/scripts/create-user.ts"
+    "create:user": "tsx src/scripts/create-user.ts",
+    "allocate:empty-departments": "tsx src/scripts/allocate-empty-departments.ts",
+    "allocate:empty-classrooms": "tsx src/scripts/allocate-empty-classrooms.ts"
   },
   "keywords": [],
   "author": "",
