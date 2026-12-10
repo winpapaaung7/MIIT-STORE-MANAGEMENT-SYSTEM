@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../config/api_config.dart';
+import '../models/accessory.dart';
 import '../services/accessory_service.dart';
 import '../services/scanned_accessory_code.dart';
 import 'accessory_detail_screen.dart';
@@ -48,35 +49,22 @@ class _ScannerScreenState extends State<ScannerScreen> {
       _isLookingUpAccessory = true;
       _errorMessage = null;
     });
-    await _controller.stop();
-
     try {
-      final accessory = await _accessoryService.getByCode(accessoryCode);
+      await _controller.stop();
+      final accessory = await _lookupAccessory(accessoryCode);
       if (!mounted) return;
 
       await Navigator.of(context).push(
         MaterialPageRoute(
-          builder: (_) => AccessoryDetailScreen(accessory: accessory),
+          builder: (_) => accessory == null
+              ? AccessoryDetailScreen.codeOnly(scannedCode: accessoryCode)
+              : AccessoryDetailScreen(accessory: accessory),
         ),
       );
     } on AccessoryNotFoundException {
       if (mounted) {
         setState(
           () => _errorMessage = 'Accessory not found for code: $accessoryCode',
-        );
-      }
-    } on AccessoryConnectionException {
-      if (mounted) {
-        setState(
-          () => _errorMessage =
-              'Cannot connect to the store server. Check the network and try again.',
-        );
-      }
-    } on AccessoryServerException {
-      if (mounted) {
-        setState(
-          () => _errorMessage =
-              'The store server could not process this request. Please try again.',
         );
       }
     } catch (_) {
@@ -91,21 +79,19 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
+  Future<Accessory?> _lookupAccessory(String code) async {
+    if (ApiConfig.configurationError != null) return null;
+    try {
+      return await _accessoryService.getByCode(code);
+    } on AccessoryConnectionException {
+      return null;
+    } on AccessoryServerException {
+      return null;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final configurationError = ApiConfig.configurationError;
-    if (configurationError != null) {
-      return Scaffold(
-        appBar: AppBar(title: const Text('MIIT Store Scanner')),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(configurationError, textAlign: TextAlign.center),
-          ),
-        ),
-      );
-    }
-
     return Scaffold(
       appBar: AppBar(title: const Text('MIIT Store Scanner')),
       body: Column(

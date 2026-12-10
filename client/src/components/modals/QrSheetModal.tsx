@@ -63,7 +63,7 @@ export default function QrSheetModal({ items, open, onClose }: QrSheetModalProps
                   value={accessoryScanUrl(item.id)}
                   size={144}
                   level="H"
-                  includeMargin={false}
+                  marginSize={4}
                   bgColor="#f8fafc"
                   fgColor="#020617"
                   imageSettings={{ src: miitLogo, height: 32, width: 32, excavate: true }}

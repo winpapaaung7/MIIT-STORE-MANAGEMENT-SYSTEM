@@ -3,16 +3,24 @@ import 'package:flutter/material.dart';
 import '../models/accessory.dart';
 
 class AccessoryDetailScreen extends StatelessWidget {
-  const AccessoryDetailScreen({super.key, required this.accessory});
+  const AccessoryDetailScreen({super.key, required Accessory this.accessory})
+    : scannedCode = null;
 
-  final Accessory accessory;
+  const AccessoryDetailScreen.codeOnly({
+    super.key,
+    required String this.scannedCode,
+  }) : accessory = null;
+
+  final Accessory? accessory;
+  final String? scannedCode;
 
   @override
   Widget build(BuildContext context) {
+    final details = accessory;
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FB),
       appBar: AppBar(
-        title: const Text('Item details'),
+        title: Text(details == null ? 'Scan result' : 'Item details'),
         backgroundColor: const Color(0xFFF5F7FB),
         surfaceTintColor: Colors.transparent,
       ),
@@ -32,38 +40,42 @@ class AccessoryDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    children: [
-                      const Text(
-                        'ITEM DETAIL INFORMATION',
-                        style: TextStyle(
-                          color: Color(0xFF64748B),
-                          fontWeight: FontWeight.w700,
-                          fontSize: 12,
-                          letterSpacing: 0.8,
-                        ),
+                  if (details != null) ...[
+                    const Text(
+                      'ITEM DETAIL INFORMATION',
+                      style: TextStyle(
+                        color: Color(0xFF64748B),
+                        fontWeight: FontWeight.w700,
+                        fontSize: 12,
+                        letterSpacing: 0.8,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 18),
-                  Text(
-                    accessory.itemName,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      color: const Color(0xFF0F172A),
-                      fontWeight: FontWeight.w700,
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  _DetailRow(label: 'ID', value: accessory.id),
-                  _DetailRow(label: 'Status', value: accessory.status),
-                  _DetailRow(
-                    label: 'Current Department',
-                    value: accessory.currentDepartment,
-                  ),
-                  _DetailRow(
-                    label: 'Current Room',
-                    value: accessory.currentRoom,
-                  ),
+                    const SizedBox(height: 18),
+                    Text(
+                      details.itemName,
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(
+                            color: const Color(0xFF0F172A),
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 24),
+                    _DetailRow(label: 'ID', value: details.id),
+                    _DetailRow(label: 'Status', value: details.status),
+                    _DetailRow(
+                      label: 'Current Department',
+                      value: details.currentDepartment,
+                    ),
+                    _DetailRow(
+                      label: 'Current Room',
+                      value: details.currentRoom,
+                    ),
+                  ] else ...[
+                    _DetailRow(label: 'Scanned code', value: scannedCode!),
+                    const Text(
+                      'Store server unavailable. Item details could not be loaded.',
+                    ),
+                  ],
                 ],
               ),
             ),

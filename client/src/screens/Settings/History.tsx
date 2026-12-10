@@ -370,7 +370,7 @@ function ActivityQrCodes({ codes, title }: { codes: string[]; title: string }) {
         <Button size="sm" variant="outline" onClick={() => void downloadQrCodePdf(codes)}><Download className="h-4 w-4" />Download QR PDF</Button>
       </div>
       <div className="grid max-h-96 grid-cols-1 gap-3 overflow-y-auto p-1 sm:grid-cols-2">
-        {codes.map((code) => <div key={code} className="flex flex-col items-center rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-950"><QRCodeSVG value={accessoryScanUrl(code)} size={160} level="H" includeMargin={false} bgColor="#f8fafc" fgColor="#020617" imageSettings={{ src: miitLogo, height: 33, width: 33, excavate: true }} /><span className="mt-1 break-all text-center font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200">{code}</span></div>)}
+        {codes.map((code) => <div key={code} className="flex flex-col items-center rounded-lg border border-slate-200 bg-white p-2 dark:border-slate-700 dark:bg-slate-950"><QRCodeSVG value={accessoryScanUrl(code)} size={160} level="H" marginSize={4} bgColor="#f8fafc" fgColor="#020617" imageSettings={{ src: miitLogo, height: 33, width: 33, excavate: true }} /><span className="mt-1 break-all text-center font-mono text-[10px] font-semibold text-slate-700 dark:text-slate-200">{code}</span></div>)}
       </div>
     </section>
   );

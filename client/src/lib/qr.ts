@@ -53,7 +53,7 @@ async function createQrCodePdf(codes: readonly string[]) {
     const y = startY + row * cardHeight;
     const png = await QRCode.toDataURL(accessoryScanUrl(code), {
       errorCorrectionLevel: "H",
-      margin: 1,
+      margin: 4,
       // 600 px at the printed 46 mm label size is roughly 330 DPI, which
       // keeps the QR modules crisp on standard office and label printers.
       width: 600,

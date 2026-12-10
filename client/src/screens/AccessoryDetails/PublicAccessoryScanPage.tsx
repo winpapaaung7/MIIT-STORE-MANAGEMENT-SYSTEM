@@ -50,7 +50,7 @@ export default function PublicAccessoryScanPage() {
 
       try {
         const response = await fetch(
-          `${API_BASE_URL}/api/accessories/by-code/${encodeURIComponent(code)}`,
+          `${import.meta.env.DEV ? "" : API_BASE_URL}/api/accessories/by-code/${encodeURIComponent(code)}`,
           { signal: controller.signal },
         );
         const data = (await response.json()) as LookupResponse;

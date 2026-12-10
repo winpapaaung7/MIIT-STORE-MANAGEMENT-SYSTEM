@@ -39,7 +39,7 @@ function LargeQrCode({ value }: { value: string }) {
         value={accessoryScanUrl(value)}
         size={192}
         level="H"
-        includeMargin={false}
+        marginSize={4}
         bgColor="#f8fafc"
         fgColor="#020617"
         imageSettings={{
@@ -132,7 +132,7 @@ export default function ScanModal({
     try {
       const qrImage = await QRCode.toDataURL(accessoryScanUrl(accessoryId), {
         errorCorrectionLevel: "H",
-        margin: 1,
+        margin: 4,
         width: 600,
         color: { dark: "#020617", light: "#f8fafc" },
       });
