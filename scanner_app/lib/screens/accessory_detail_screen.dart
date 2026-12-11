@@ -3,16 +3,21 @@ import 'package:flutter/material.dart';
 import '../models/accessory.dart';
 
 class AccessoryDetailScreen extends StatelessWidget {
-  const AccessoryDetailScreen({super.key, required Accessory this.accessory})
-    : scannedCode = null;
+  const AccessoryDetailScreen({
+    super.key,
+    required Accessory this.accessory,
+    this.isOffline = false,
+  }) : scannedCode = null;
 
   const AccessoryDetailScreen.codeOnly({
     super.key,
     required String this.scannedCode,
-  }) : accessory = null;
+  }) : accessory = null,
+       isOffline = true;
 
   final Accessory? accessory;
   final String? scannedCode;
+  final bool isOffline;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +46,10 @@ class AccessoryDetailScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (details != null) ...[
+                    if (isOffline) ...[
+                      const Text('Offline · Last saved item details'),
+                      const SizedBox(height: 12),
+                    ],
                     const Text(
                       'ITEM DETAIL INFORMATION',
                       style: TextStyle(
@@ -73,7 +82,7 @@ class AccessoryDetailScreen extends StatelessWidget {
                   ] else ...[
                     _DetailRow(label: 'Scanned code', value: scannedCode!),
                     const Text(
-                      'Store server unavailable. Item details could not be loaded.',
+                      'Store server unavailable. Scan this code online once to save its item details.',
                     ),
                   ],
                 ],

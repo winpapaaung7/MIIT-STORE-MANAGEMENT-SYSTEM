@@ -51,14 +51,17 @@ class _ScannerScreenState extends State<ScannerScreen> {
     });
     try {
       await _controller.stop();
-      final accessory = await _lookupAccessory(accessoryCode);
+      final (accessory, isOffline) = await _lookupAccessory(accessoryCode);
       if (!mounted) return;
 
       await Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => accessory == null
               ? AccessoryDetailScreen.codeOnly(scannedCode: accessoryCode)
-              : AccessoryDetailScreen(accessory: accessory),
+              : AccessoryDetailScreen(
+                  accessory: accessory,
+                  isOffline: isOffline,
+                ),
         ),
       );
     } on AccessoryNotFoundException {
@@ -79,15 +82,17 @@ class _ScannerScreenState extends State<ScannerScreen> {
     }
   }
 
-  Future<Accessory?> _lookupAccessory(String code) async {
-    if (ApiConfig.configurationError != null) return null;
-    try {
-      return await _accessoryService.getByCode(code);
-    } on AccessoryConnectionException {
-      return null;
-    } on AccessoryServerException {
-      return null;
+  Future<(Accessory?, bool)> _lookupAccessory(String code) async {
+    if (ApiConfig.configurationError == null) {
+      try {
+        return (await _accessoryService.getByCode(code), false);
+      } on AccessoryConnectionException {
+        // Use the last successful lookup when the connection fails.
+      } on AccessoryServerException {
+        // Use the last successful lookup when the API is unavailable.
+      }
     }
+    return (await _accessoryService.cache.read(code), true);
   }
 
   @override

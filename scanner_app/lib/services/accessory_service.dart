@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../config/api_config.dart';
 import '../models/accessory.dart';
+import 'accessory_cache.dart';
 
 class AccessoryNotFoundException implements Exception {}
 
@@ -17,6 +18,7 @@ class AccessoryService {
   AccessoryService({http.Client? client}) : _client = client ?? http.Client();
 
   final http.Client _client;
+  final cache = AccessoryCache();
 
   Future<Accessory> getByCode(String code) async {
     final uri = Uri.parse(
@@ -24,7 +26,7 @@ class AccessoryService {
     );
     late http.Response response;
     try {
-      response = await _client.get(uri).timeout(const Duration(seconds: 10));
+      response = await _client.get(uri).timeout(const Duration(seconds: 4));
     } on SocketException {
       throw AccessoryConnectionException();
     } on http.ClientException {
@@ -39,9 +41,14 @@ class AccessoryService {
       if (body['ok'] != true || accessory == null) {
         throw AccessoryServerException();
       }
-      return Accessory.fromJson(accessory);
+      final details = Accessory.fromJson(accessory);
+      await cache.save(code, accessory);
+      return details;
     }
-    if (response.statusCode == 404) throw AccessoryNotFoundException();
+    if (response.statusCode == 404) {
+      await cache.remove(code);
+      throw AccessoryNotFoundException();
+    }
     throw AccessoryServerException();
   }
 }
