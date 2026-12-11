@@ -1,6 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import { createAccessToken, createRefreshToken, hashRefreshToken, normalizeEmail, toAuthenticatedUser, verifyAccessToken, verifyPassword } from "../auth/service.js";
-import { createChallengeId, createOtp, hashOtp, otpExpiresMs, otpMatches, otpResendMs, sendLoginOtp, smtpConfigured } from "../auth/otp.js";
+import { createChallengeId, createOtp, hashOtp, otpEmailConfigured, otpExpiresMs, otpMatches, otpResendMs, sendLoginOtp } from "../auth/otp.js";
 
 const REFRESH_COOKIE = "miit_refresh";
 const DEFAULT_REFRESH_TOKEN_DAYS = 30;
@@ -49,7 +49,7 @@ function setRefreshCookie(res: Response, token: string, expiresAt: Date) {
 function clearRefreshCookie(res: Response) { res.clearCookie(REFRESH_COOKIE, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/api/auth" }); }
 async function issueSession(prisma: any, user: any, res: Response, expiresAt = new Date(Date.now() + refreshLifetimeMs)) { const refreshToken = createRefreshToken(); await prisma.refresh_token.create({ data: { user_id: user.user_id, token_hash: hashRefreshToken(refreshToken), expires_at: expiresAt } }); setRefreshCookie(res, refreshToken, expiresAt); return { ok: true, accessToken: createAccessToken(user.user_id), user: toAuthenticatedUser(user) }; }
 async function createAndSendChallenge(prisma: any, user: any, ip: string) {
-  if (!smtpConfigured()) throw new Error("SMTP is not configured");
+  if (!otpEmailConfigured()) throw new Error("OTP email delivery is not configured");
   const challengeId = createChallengeId(), otp = createOtp(), now = new Date(), expiresAt = new Date(now.getTime() + otpExpiresMs());
   await prisma.$transaction(async (tx: any) => { await tx.otp_challenge.updateMany({ where: { user_id: user.user_id, used_at: null }, data: { used_at: now } }); await tx.otp_challenge.deleteMany({ where: { expires_at: { lt: new Date(now.getTime() - 24 * 60 * 60_000) } } }); await tx.otp_challenge.create({ data: { otp_challenge_id: challengeId, user_id: user.user_id, otp_hash: hashOtp(challengeId, otp), expires_at: expiresAt, resend_available_at: new Date(now.getTime() + otpResendMs()), request_ip: ip } }); });
   try { await sendLoginOtp(user.email, otp); } catch (error) { await prisma.otp_challenge.update({ where: { otp_challenge_id: challengeId }, data: { used_at: new Date() } }); throw error; }

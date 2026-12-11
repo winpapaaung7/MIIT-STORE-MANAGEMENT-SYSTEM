@@ -16,9 +16,30 @@ export const otpMatches = (challengeId: string, otp: string, hash: string) => {
   const candidate = hashOtp(challengeId, otp);
   return candidate.length === hash.length && timingSafeEqual(Buffer.from(candidate), Buffer.from(hash));
 };
-export function smtpConfigured() { return ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM"].every((key) => Boolean(process.env[key])); }
+export function otpEmailConfigured() {
+  return process.env.BREVO_API_KEY
+    ? Boolean(process.env.BREVO_SENDER_EMAIL)
+    : ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "EMAIL_FROM"].every((key) => Boolean(process.env[key]));
+}
 export async function sendLoginOtp(to: string, otp: string) {
-  if (!smtpConfigured()) throw new Error("SMTP is not configured");
+  if (!otpEmailConfigured()) throw new Error("OTP email delivery is not configured");
+  const apiKey = process.env.BREVO_API_KEY;
+  if (apiKey) {
+    const response = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers: { "api-key": apiKey, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sender: { name: "MIIT Store", email: process.env.BREVO_SENDER_EMAIL },
+        to: [{ email: to }],
+        subject: "MIIT Store verification code",
+        textContent: `Your MIIT Store verification code is ${otp}. It expires in ${Math.round(otpExpiresMs() / 1000)} minutes. Do not share this code.`,
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    await response.body?.cancel();
+    if (!response.ok) throw new Error(`OTP email delivery failed (Brevo HTTP ${response.status})`);
+    return;
+  }
   const transporter = nodemailer.createTransport({ host: process.env.SMTP_HOST, port: Number(process.env.SMTP_PORT), secure: process.env.SMTP_SECURE === "true", auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } });
   await transporter.sendMail({ from: process.env.EMAIL_FROM, to, subject: "MIIT Store verification code", text: `Your MIIT Store verification code is ${otp}. It expires in ${Math.round(otpExpiresMs() / 60_000)} minutes. Do not share this code.`, html: `<div style="font-family:Arial,sans-serif;color:#0f172a"><h2 style="color:#047857">MIIT Store Management</h2><p>Use this verification code to complete your sign in:</p><p style="font-size:30px;font-weight:700;letter-spacing:6px">${otp}</p><p>This code expires in ${Math.round(otpExpiresMs() / 60_000)} minutes. Do not share it with anyone.</p></div>` });
 }
