@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
@@ -24,6 +26,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
   );
   final AccessoryService _accessoryService = AccessoryService();
   bool _isLookingUpAccessory = false;
+  bool _isImportingInventory = false;
   String? _errorMessage;
 
   @override
@@ -33,7 +36,7 @@ class _ScannerScreenState extends State<ScannerScreen> {
   }
 
   Future<void> _onDetect(BarcodeCapture capture) async {
-    if (_isLookingUpAccessory) return;
+    if (_isLookingUpAccessory || _isImportingInventory) return;
 
     final qrCode = capture.barcodes.firstOrNull?.rawValue?.trim();
     if (qrCode == null || qrCode.isEmpty) {
@@ -95,10 +98,45 @@ class _ScannerScreenState extends State<ScannerScreen> {
     return (await _accessoryService.cache.read(code), true);
   }
 
+  Future<void> _importInventory() async {
+    setState(() => _isImportingInventory = true);
+    try {
+      final count = await _accessoryService.cache.importInventory();
+      if (count == null || !mounted) return;
+      setState(() => _errorMessage = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Saved $count inventory items for offline scanning.'),
+        ),
+      );
+    } on Exception {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not import this scanner inventory file.'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isImportingInventory = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('MIIT Store Scanner')),
+      appBar: AppBar(
+        title: const Text('MIIT Store Scanner'),
+        actions: [
+          if (Platform.isAndroid)
+            IconButton(
+              tooltip: 'Import Scanner Inventory',
+              onPressed: _isLookingUpAccessory || _isImportingInventory
+                  ? null
+                  : _importInventory,
+              icon: const Icon(Icons.file_download_outlined),
+            ),
+        ],
+      ),
       body: Column(
         children: [
           Expanded(

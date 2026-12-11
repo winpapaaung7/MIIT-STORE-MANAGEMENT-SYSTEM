@@ -82,7 +82,7 @@ class AccessoryDetailScreen extends StatelessWidget {
                   ] else ...[
                     _DetailRow(label: 'Scanned code', value: scannedCode!),
                     const Text(
-                      'Store server unavailable. Scan this code online once to save its item details.',
+                      'Item details are unavailable offline. Import the latest scanner inventory or scan this code while connected.',
                     ),
                   ],
                 ],

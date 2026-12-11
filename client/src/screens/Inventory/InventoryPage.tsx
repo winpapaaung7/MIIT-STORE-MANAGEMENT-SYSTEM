@@ -428,6 +428,26 @@ export default function InventoryPage({ departmentName, roomName, embedded = fal
   };
 
   // =========================
+  const [isDownloadingScannerInventory, setIsDownloadingScannerInventory] = useState(false);
+
+  const handleDownloadScannerInventory = async () => {
+    setIsDownloadingScannerInventory(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/accessories/offline-inventory`, { headers: authHeaders });
+      if (!response.ok) throw new Error("Scanner inventory download failed");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "miit-scanner-inventory.json";
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      window.alert("Unable to download scanner inventory. Please try again.");
+    } finally {
+      setIsDownloadingScannerInventory(false);
+    }
+  };
+
   // Export Excel
   // =========================
 
@@ -960,6 +980,13 @@ export default function InventoryPage({ departmentName, roomName, embedded = fal
             </Button>}
 
             {!isDepartmentHead && <ImportButton onClick={handleImport} label={t("import")} />}
+
+            {user?.role.code === "ADMIN" && (
+              <Button type="button" variant="outline" onClick={handleDownloadScannerInventory} disabled={isDownloadingScannerInventory}>
+                <FileDown className="h-4 w-4" />
+                {isDownloadingScannerInventory ? "Downloading…" : "Download Scanner Inventory"}
+              </Button>
+            )}
 
             <ExportButton onClick={handleExport} label={t("export")} />
 

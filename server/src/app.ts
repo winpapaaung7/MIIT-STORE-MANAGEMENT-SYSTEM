@@ -17,6 +17,7 @@ import { apiAuthorization, requireDepartmentScope } from "./auth/middleware.js";
 import { hashPassword, verifyPassword } from "./auth/service.js";
 import { SlidingWindowRateLimiter } from "./security/public-rate-limit.js";
 import { detailCodeForSerial, latestDetailSerial } from "./inventory/detail-code.js";
+import { exportScannerInventory, findScannerAccessory } from "./inventory/scanner-inventory.js";
 import { createInventoryDetails } from "./inventory/create-details.js";
 import { myanmarDateBoundary, verifiedActivityDetails } from "./inventory/activity-information.js";
 
@@ -1144,7 +1145,19 @@ app.get("/api/qr-codes/:id", async (req, res) => {
 
 
 
+app.get("/api/accessories/offline-inventory", async (_req, res) => {
+  try {
+    const inventory = await exportScannerInventory(prisma);
+    res.set("Cache-Control", "no-store");
+    res.json(inventory);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ ok: false, message: "Failed to export scanner inventory" });
+  }
+});
+
 app.get("/api/accessories/by-code/:code", async (req, res) => {
+  res.set("Cache-Control", "no-store");
   const clientIp = req.ip || req.socket.remoteAddress || "unknown";
   const rateLimitResult = scannerRateLimiter.check(clientIp);
   if (!rateLimitResult.allowed) {
@@ -1165,43 +1178,16 @@ app.get("/api/accessories/by-code/:code", async (req, res) => {
       return;
     }
 
-    const detail = await prisma.item_detail.findUnique({
-      where: { detail_code: detailCode },
-      include: {
-        item: {
-          include: {
-            category: true,
-          },
-        },
-        room: {
-          include: {
-            department: true,
-          },
-        },
-        department: true,
-        budget_year: true,
-      },
-    });
+    const accessory = await findScannerAccessory(prisma, detailCode);
 
-    if (!detail) {
+    if (!accessory) {
       res.status(404).json({ ok: false, message: "Accessory not found" });
       return;
     }
 
     res.json({
       ok: true,
-      accessory: {
-        item_detail_id: detail.item_detail_id,
-        id: detail.detail_code,
-        item_name: detail.item.item_name,
-        category_name: detail.item.category.category_name,
-        status: detail.status,
-        department:
-          detail.department?.department_name ??
-          detail.room?.department.department_name ??
-          "Store",
-        room: detail.room?.building_name ?? "",
-      },
+      accessory,
     });
   } catch (error) {
     console.error(error);
