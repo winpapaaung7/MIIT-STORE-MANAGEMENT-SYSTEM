@@ -7,6 +7,7 @@ import {
 import {
   Table,
   TableBody,
+  TableCell,
   TableHead,
   TableHeader,
   TableRow,
@@ -15,6 +16,10 @@ import { Card } from "@/components/ui/card"
 import { useLanguage } from "@/context/LanguageContext"
 
 export interface AccessoriesTableProps {
+  page: number
+  totalPages: number
+  onPageChange: (page: number) => void
+  loading: boolean
   filteredAccessories: AccessoryItem[]
   statusClasses: Record<AccessoryStatus, string>
   openActionId: string | null
@@ -24,6 +29,10 @@ export interface AccessoriesTableProps {
 }
 
 export default function AccessoriesTable({
+  page,
+  totalPages,
+  onPageChange,
+  loading,
   filteredAccessories,
   statusClasses,
   openActionId,
@@ -56,6 +65,7 @@ export default function AccessoriesTable({
             </TableRow>
           </TableHeader>
           <TableBody>
+            {filteredAccessories.length === 0 && <TableRow><TableCell colSpan={5} className="p-6 text-center" role="status">{loading ? "Loading items…" : "No items found."}</TableCell></TableRow>}
             {filteredAccessories.map((accessory) => (
               <AccessoryRowItem
                 key={accessory.id}
@@ -69,6 +79,13 @@ export default function AccessoriesTable({
             ))}
           </TableBody>
         </Table>
+      </div>
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t px-4 py-3">
+        <span className="text-sm text-slate-500" role="status">Page {page} / {totalPages}{loading ? " · Loading more items…" : ""}</span>
+        <div className="flex gap-2">
+          <button type="button" className="rounded border px-3 py-1 disabled:opacity-40" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>Previous</button>
+          <button type="button" className="rounded border px-3 py-1 disabled:opacity-40" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>Next</button>
+        </div>
       </div>
     </Card>
   )

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-06T17:32:42.287Z",
+  "generatedAt": "2026-10-06T18:45:09.096Z",
   "activityLogs": [
     {
       "activity_log_id": 1,
@@ -616,6 +616,17 @@
       "actor_name": "MIIT Store Administrator",
       "details": "{\"from_department\":\"Store\",\"from_room\":\"Storage\",\"to_department\":\"Lobby\",\"to_room\":\"first lobby\",\"item_count\":5,\"item_detail_codes\":\"0001-000002, 0001-000166, 0001-000167, 0001-000168, 0001-000169\",\"transfer_date\":\"2026-10-06\",\"remarks\":null}",
       "created_at": "2026-10-06T14:37:15.000Z"
+    },
+    {
+      "activity_log_id": 57,
+      "action": "created",
+      "module": "Department",
+      "target_type": "Classroom rooms",
+      "target_id": null,
+      "target_name": "Classroom",
+      "actor_name": "System",
+      "details": "{\"roomsAdded\":[\"201\",\"202\",\"203\",\"208\",\"209\",\"210\",\"301\",\"302\",\"303\",\"304\",\"314\",\"315\"]}",
+      "created_at": "2026-10-06T18:44:19.000Z"
     }
   ],
   "roles": [
@@ -984,6 +995,90 @@
       "room_id": 16,
       "department_id": 18,
       "building_name": "first lobby",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 17,
+      "department_id": 17,
+      "building_name": "201",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 18,
+      "department_id": 17,
+      "building_name": "202",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 19,
+      "department_id": 17,
+      "building_name": "203",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 20,
+      "department_id": 17,
+      "building_name": "208",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 21,
+      "department_id": 17,
+      "building_name": "209",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 22,
+      "department_id": 17,
+      "building_name": "210",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 23,
+      "department_id": 17,
+      "building_name": "301",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 24,
+      "department_id": 17,
+      "building_name": "302",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 25,
+      "department_id": 17,
+      "building_name": "303",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 26,
+      "department_id": 17,
+      "building_name": "304",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 27,
+      "department_id": 17,
+      "building_name": "314",
+      "description": null,
+      "status": true
+    },
+    {
+      "room_id": 28,
+      "department_id": 17,
+      "building_name": "315",
       "description": null,
       "status": true
     }

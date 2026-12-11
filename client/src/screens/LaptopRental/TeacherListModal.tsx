@@ -1,3 +1,4 @@
+import { API_BASE_URL as API } from "@/lib/api";
 import { useEffect, useState } from "react";
 import type { ChangeEvent } from "react";
 import { FileDown, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload } from "lucide-react";
@@ -6,7 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/context/LanguageContext";
 
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 type Department = { id: number; name: string };
 type Teacher = { id: number; name: string; email: string; phone: string; departmentId: number; department: string; laptopStatus?: string; personalLaptopStatus?: string };
 const blank = { name: "", email: "", phone: "", departmentId: "", personalLaptopStatus: "None" };

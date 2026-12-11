@@ -59,19 +59,13 @@ router.get("/", async (req, res) => {
     const where = conditions.length ? { AND: conditions } : {};
     const [details, total] = await Promise.all([prisma.item_detail.findMany({
       where,
-      include: {
-        item: {
-          include: {
-            category: true,
-          },
-        },
-        room: {
-          include: {
-            department: true,
-          },
-        },
-        department: true,
-        budget_year: true,
+      select: {
+        item_detail_id: true, detail_code: true, status: true,
+        purchase_date: true, created_at: true, notes: true,
+        item: { select: { item_name: true, category: { select: { category_name: true } } } },
+        room: { select: { building_name: true, department: { select: { department_name: true } } } },
+        department: { select: { department_name: true } },
+        budget_year: { select: { year_name: true } },
       },
       orderBy: { item_detail_id: "asc" }, skip: (page - 1) * limit, take: limit,
     }), prisma.item_detail.count({ where })]);
@@ -81,6 +75,7 @@ router.get("/", async (req, res) => {
       pagination: { page, limit, total, totalPages: Math.max(1, Math.ceil(total / limit)) },
       items: details.map((detail: any) => ({
         id: detail.detail_code,
+        item_detail_id: detail.item_detail_id,
         item_name: detail.item.item_name,
         category_name: detail.item.category.category_name,
         status: detail.status,

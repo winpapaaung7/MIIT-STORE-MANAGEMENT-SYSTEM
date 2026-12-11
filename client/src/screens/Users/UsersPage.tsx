@@ -1,3 +1,4 @@
+import { API_BASE_URL as API } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { KeyRound, MoreHorizontal, Pencil, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/auth/AuthContext";
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 type Role = {
   id: number;
   name: string;

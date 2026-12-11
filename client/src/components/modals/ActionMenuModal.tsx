@@ -20,6 +20,7 @@ export interface ActionMenuModalProps {
   departmentRoomMap: Record<Department, readonly string[]>
   onClose: () => void
   onSubmitEdit: (payload: ItemSubmitPayload) => void
+  errorMessage?: string
   onConfirmDelete: () => Promise<{ ok: boolean; message?: string }>
 }
 
@@ -31,6 +32,7 @@ export default function ActionMenuModal({
   departmentRoomMap,
   onClose,
   onSubmitEdit,
+  errorMessage,
   onConfirmDelete,
 }: ActionMenuModalProps) {
   const [isDeleting, setIsDeleting] = useState(false)
@@ -77,6 +79,7 @@ export default function ActionMenuModal({
           departments={departments}
           departmentRoomMap={departmentRoomMap}
           onConfirm={onSubmitEdit}
+          errorMessage={errorMessage}
         />
       )}
 

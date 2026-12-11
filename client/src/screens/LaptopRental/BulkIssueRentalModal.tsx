@@ -1,10 +1,11 @@
+import { API_BASE_URL as API } from "@/lib/api";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CheckSquare, Loader2, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useLanguage } from "@/context/LanguageContext";
 
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 type Student = { student_id: number; student_name: string; roll_number?: string; major?: string; batch?: string; personal_laptop_status?: string };
 type Teacher = { user_id: number; full_name: string; email: string; department: string; personal_laptop_status?: string };
 type Data = { students: Student[]; teachers: Teacher[]; unavailableStudentIds: number[]; unavailableTeacherIds: number[]; personalLaptopStudentIds: number[]; personalLaptopTeacherIds: number[]; availableLaptops: unknown[] };

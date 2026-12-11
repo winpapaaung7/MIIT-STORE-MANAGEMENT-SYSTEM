@@ -1,3 +1,4 @@
+import { API_BASE_URL as API } from "@/lib/api";
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -12,7 +13,7 @@ import { useAuth } from "@/auth/AuthContext";
 const InventoryPage = lazy(() => import("@/screens/Inventory/InventoryPage"));
 import DepartmentHistory from "@/screens/Dashboard/DepartmentHistory";
 
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 const CURRENT_ACADEMIC_YEAR = "2026-2027";
 const academicYearKey = (name: string) => name.replaceAll("–", "-");
 const colors = { available: "#16a34a", inUse: "#f97316", damaged: "#dc2626" };

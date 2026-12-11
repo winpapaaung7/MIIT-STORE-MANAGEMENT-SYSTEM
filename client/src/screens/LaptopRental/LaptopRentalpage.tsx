@@ -1,3 +1,4 @@
+import { API_BASE_URL as API } from "@/lib/api";
 import { useEffect, useRef, useState } from "react";
 import * as XLSX from "xlsx";
 import type { ChangeEvent } from "react";
@@ -14,7 +15,7 @@ import TeacherListModal from "./TeacherListModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { useAuth } from "@/auth/AuthContext";
 
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 type Rental = { id: number; rentalCode: string; studentName: string; rollNumber: string; role: string; department: string; academicYear: string; year: string; laptopName: string; laptopId: string; qrCode: string; issuedAt: string; dueDate: string; returnedAt: string | null; issuedBy: string; status: string; inventoryStatus: AccessoryStatus; inventoryDepartment: string; inventoryRoom: string; inventoryRegisteredDate: string; inventoryRemark: string };
 type RentalData = { summary: { all: number; pending: number; active: number; returned: number; available: number; damaged: number }; rentals: Rental[]; pagination?: { page: number; totalPages: number; total: number } };
 type FilterOptions = { departments: { id: number; name: string }[]; academicYears: { id: number; name: string }[] };

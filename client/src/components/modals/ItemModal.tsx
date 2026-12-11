@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { API_BASE_URL } from "@/lib/api";
+import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import type { InventoryItem } from "@/screens/Inventory/data/inventoryData";
 
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,7 @@ export interface ItemModalProps {
   roomIds?: Record<string, number>;
   existingInventory?: readonly InventoryItem[];
   onConfirm: (payload: ItemSubmitPayload) => void;
+  errorMessage?: string;
 }
 
 interface ItemModalState {
@@ -89,8 +91,7 @@ function incrementAccessoryId(id: string, offset: number) {
   )}`;
 }
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 interface GeneratedIdResponse {
   ok: boolean;
@@ -165,6 +166,7 @@ function ItemModalContent({
   roomIds,
   existingInventory,
   onConfirm,
+  errorMessage,
 }: ItemModalProps) {
   const [formState, setFormState] = useState<ItemModalState>(() =>
     buildInitialState(defaultValues, mode),
@@ -419,7 +421,8 @@ function ItemModalContent({
         hasSubmittableLocation &&
         typeof formState.quantity === "number" &&
         formState.quantity >= 1;
-  const formId = mode === "edit" ? "edit-accessory-form" : "add-accessory-form";
+  const formId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -439,6 +442,7 @@ function ItemModalContent({
         </DialogHeader>
 
         <form
+          ref={formRef}
           id={formId}
           onSubmit={submitForm}
           className="min-h-0 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5"
@@ -582,22 +586,18 @@ function ItemModalContent({
             ) : null}
 
             <div className="grid gap-2">
-              <Label>Status</Label>
-              <Select
+              <Label htmlFor={`${formId}-status`}>Status</Label>
+              <select
+                id={`${formId}-status`}
                 value={formState.values.status}
-                onValueChange={(value) => updateValue("status", value)}
+                onChange={(event) => updateValue("status", event.target.value)}
+                className="h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-50"
               >
-                <SelectTrigger className="h-10 w-full border-slate-300">
-                  <SelectValue placeholder="Select status" />
-                </SelectTrigger>
-                <SelectContent>
-                  {statuses.map((status) => (
-                    <SelectItem key={status} value={status}>
-                      {status}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                <option value="" disabled>Select status</option>
+                {statuses.map((status) => (
+                  <option key={status} value={status}>{status}</option>
+                ))}
+              </select>
             </div>
 
             {mode === "add" ? (
@@ -626,7 +626,8 @@ function ItemModalContent({
           </div>
         </form>
 
-        <DialogFooter className="m-0 flex-col gap-2 rounded-none border-t border-slate-100 bg-white px-4 py-3 sm:flex-row sm:justify-center sm:gap-3 sm:px-6 sm:py-4">
+        <DialogFooter className="m-0 flex-wrap gap-2 rounded-none border-t border-slate-100 bg-white px-4 py-3 sm:justify-center sm:gap-3 sm:px-6 sm:py-4">
+          {errorMessage && <p role="alert" className="w-full text-sm text-red-600">{errorMessage}</p>}
           <Button
             type="button"
             variant="outline"
@@ -636,8 +637,8 @@ function ItemModalContent({
             Cancel
           </Button>
           <Button
-            type="submit"
-            form={formId}
+            type="button"
+            onClick={() => formRef.current?.requestSubmit()}
             disabled={!canSubmit}
             className="w-full bg-slate-950 text-white hover:bg-slate-800 sm:w-auto"
           >

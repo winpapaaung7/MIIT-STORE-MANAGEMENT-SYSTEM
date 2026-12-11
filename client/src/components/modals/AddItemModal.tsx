@@ -28,6 +28,7 @@ export interface AddItemModalProps {
     quantity: number;
   }[];
   onSubmit: (payload: ItemSubmitPayload) => void;
+  errorMessage?: string;
 }
 
 export default function AddItemModal({
@@ -43,6 +44,7 @@ export default function AddItemModal({
   roomIds,
   existingInventory,
   onSubmit,
+  errorMessage,
 }: AddItemModalProps) {
   return (
     <ItemModal
@@ -72,6 +74,7 @@ export default function AddItemModal({
       roomIds={roomIds}
       existingInventory={existingInventory}
       onConfirm={onSubmit}
+      errorMessage={errorMessage}
     />
   );
 }

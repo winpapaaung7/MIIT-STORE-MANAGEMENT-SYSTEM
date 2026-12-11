@@ -19,6 +19,7 @@
     "seed:history": "tsx src/scripts/seed-history.ts",
     "seed:export-history": "tsx src/scripts/export-safe-seed-data.ts --history-only",
     "sync:locations": "tsx src/scripts/sync-locations.ts",
+    "sync:classroom-rooms": "tsx src/scripts/sync-classroom-rooms.ts",
     "sync:departments": "npm run sync:locations",
     "assign:rental-laptops:itsm": "tsx src/scripts/assign-rental-laptops-to-itsm.ts",
     "clear:rooms": "tsx src/scripts/clear-rooms.ts",

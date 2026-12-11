@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 export type Language = "eng" | "mm";
@@ -469,7 +470,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
 
-    void fetch(`${import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000"}/api/profile`)
+    void fetch(`${API_BASE_URL}/api/profile`)
       .then(async (response) => {
         if (!response.ok) throw new Error("Unable to load language preference.");
         return response.json() as Promise<{ ok?: boolean; profile?: { language?: Language } }>;
@@ -544,7 +545,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const changeLanguage = (nextLanguage: Language) => {
     setLanguage(nextLanguage);
-    void fetch(`${import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000"}/api/preferences/language`, {
+    void fetch(`${API_BASE_URL}/api/preferences/language`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ language: nextLanguage }),

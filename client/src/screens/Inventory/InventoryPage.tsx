@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as XLSX from "xlsx";
@@ -31,8 +32,7 @@ import {
   type NewAccessoryForm,
 } from "@/screens/AccessoryDetails/types";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 interface CategoryResponse {
   ok: boolean;
@@ -1034,6 +1034,7 @@ export default function InventoryPage({ departmentName, roomName, embedded = fal
         roomIds={roomIds}
         existingInventory={inventory}
         onSubmit={handleAddInventoryItem}
+        errorMessage={categoryError}
       />}
       {embedded && departmentName && canTransferDepartmentItems && <TransferModal
         isOpen={isTransferOpen}

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -8,8 +9,7 @@ import AddDepartmentModal from "./AddDepartmentModal";
 import AddNewDeptButton from "./AddNewDeptButton";
 import DepartmentTable, { type DepartmentSummary } from "./DepartmentTable";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 interface Department {
   id: number;

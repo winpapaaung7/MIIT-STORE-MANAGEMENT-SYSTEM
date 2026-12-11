@@ -1,0 +1,87 @@
+Network diagnosis - 2026-12-07
+
+Inspected source
+client/: React 19, TypeScript, Vite 8, React Router. Running dev port: 5173.
+server/: Express 5, TypeScript, Prisma 7 with MariaDB adapter and MySQL schema.
+Entry: server/src/server.ts; listens on 0.0.0.0:5000 by default.
+scanner_app/: separate Flutter scanner; not changed.
+Backend controllers are in server/src/routes/ and server/src/app.ts.
+
+Confirmed defects
+1. API origins were inconsistent across the browser application. Auth, settings,
+   and public scan used client/src/lib/api.ts (page hostname, page protocol,
+   port 5000), while 12 other modules used their own localhost:5000 fallback.
+   On a LAN device localhost refers to that device. These URLs also failed
+   AuthContext's API-origin prefix check, preventing automatic bearer headers.
+   HTTPS pages also selected HTTPS port 5000 even though Express serves HTTP.
+2. server/.env allows only http://localhost:5173 through CLIENT_ORIGIN.
+   Direct preflight from localhost:5173 returned 204 with allow-origin and
+   credentials. Direct preflight from http://127.0.0.1:5173 returned 200 with
+   no allow-origin header, which a browser rejects. LAN origins are likewise
+   outside this allowlist. Vite had no backend proxy before this change.
+3. The configured remote database hostname fails DNS resolution (ENOTFOUND).
+   A read-only mysql2 connection check outside the sandbox confirmed ENOTFOUND.
+   The running API's /test-db (Prisma users.count) returned no response within
+   20 seconds. Client generation and app.listen do not establish DB readiness.
+
+Scope of certainty
+The original browser URL and failing request were not supplied. Therefore the
+exact historical browser failure cannot be conclusively attributed to one of
+these defects. CORS rejection was reproduced for the 127.0.0.1 frontend origin;
+the localhost frontend origin was allowed. Database DNS failure is independently
+confirmed and is not itself proof of a browser CORS failure.
+
+Changes
+All browser API modules now import the shared API_BASE_URL. Its default is the
+page origin. Vite dev and preview proxy /api, /uploads, and /health to the real
+Express server at http://127.0.0.1:5000. This keeps browser requests same-origin,
+including LAN usage, cookies, and bearer interception. An explicit nonempty
+VITE_API_BASE_URL still overrides the default and requires correct backend CORS.
+Updated client/.env.example. No secrets, database records, UI, permission rules,
+or database operations were replaced. Existing unrelated working edits remain.
+
+API and middleware review
+No Axios dependency or Axios configuration exists in the frontend; it uses fetch.
+Login/OTP/resend/refresh/logout: POST /api/auth/...; identity: GET /api/auth/me.
+Inventory: GET/POST /api/items, GET/PUT/DELETE /api/item-details[/code],
+POST /api/items/import and PUT/DELETE item endpoints.
+Dashboard: GET /api/dashboard/overview. Departments, rooms, categories, academic
+years, profile, language, users, students, teachers, rentals, transfers and QR
+routes are implemented in the routers and app.ts using matching fetch methods.
+Auth router precedes /api authorization. CORS precedes JSON parsing and auth.
+Protected APIs require bearer tokens and enforce ADMIN, DEPARTMENT_HEAD, or
+LAPTOP_RENTAL permissions. Public accessory-by-code lookup is intentionally
+exempt. Refresh uses an HTTP-only cookie and credentials: include on the client.
+The shared origin is also the prefix used by AuthContext's fetch interceptor.
+There is no evidence that disabling authentication would fix the network error.
+
+Environment review
+client/.env is absent; the running Vite module has no VITE_API_BASE_URL value.
+server/.env is present and contains DB, token, SMTP, OTP and CORS settings.
+DATABASE_URL values and other secrets are intentionally omitted from this report.
+Prisma schema uses mysql; prisma.config.ts loads DATABASE_URL through dotenv.
+Runtime app.ts reads the same URL and optional DATABASE_SSL_CA for the adapter.
+server startup only validates that the URL exists; /health is a liveness check.
+
+Validation after changes
+Frontend TypeScript check and production build: PASS.
+Backend TypeScript check: PASS.
+Existing backend suite: 7 files, 24 tests PASS (unit tests, not DB integration).
+GET http://localhost:5173/health: 200, Express JSON {ok:true}.
+POST http://127.0.0.1:5173/api/auth/login with empty JSON and matching Origin:
+400, readable JSON validation response with matching allow-origin header.
+POST http://localhost:5173/api/auth/refresh without session: expected 401 JSON.
+GET http://localhost:5173/api/items without token: expected 401 JSON.
+Tests above are HTTP probes through the live frontend server, not a browser UI
+automation run. Authenticated operations and email delivery were not verified.
+
+Remaining work requiring external configuration
+Verify the current endpoint in the database provider console and correct
+DATABASE_URL privately, or restore required DNS/VPN/network access. ENOTFOUND
+does not distinguish a stale endpoint from a private DNS/VPN requirement.
+Do not send passwords or the connection string in chat. Restart the API after
+changing its environment, then retest Prisma, real login, OTP, session restore,
+dashboard, inventory, departments, transfers, user management and laptop rentals.
+For static production hosting, configure /api and /uploads reverse proxies or
+set an explicit API origin with a matching CLIENT_ORIGIN. Vite's proxy does not
+become part of static dist files.

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/lib/api";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
@@ -68,8 +69,7 @@ function findDepartmentForRoom(
   return Object.entries(roomMap).find(([, rooms]) => rooms.includes(room))?.[0];
 }
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000";
+
 
 interface ApiAccessoryDetail {
   id: string;
@@ -89,6 +89,7 @@ interface ApiAccessoryDetail {
 
 interface AccessoryDetailsResponse {
   ok: boolean;
+  pagination: { totalPages: number; total: number };
   items: ApiAccessoryDetail[];
   message?: string;
 }
@@ -151,6 +152,12 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
   const initialRoom = searchParams.get("room");
   const insertFileInputRef = useRef<HTMLInputElement | null>(null);
   const [accessoryItems, setAccessoryItems] = useState<AccessoryItem[]>([]);
+  const [page, setPage] = useState(1);
+  const [listLoading, setListLoading] = useState(false);
+  const [listComplete, setListComplete] = useState(false);
+  const listController = useRef<AbortController | null>(null);
+  const savedEdits = useRef(new Map<string, { status: AccessoryStatus; remark: string }>());
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [departmentRoomMapState, setDepartmentRoomMapState] =
     useState<Record<Department, readonly string[]>>(departmentRoomMap);
   const [serverDepartments, setServerDepartments] = useState<Department[]>(
@@ -197,6 +204,11 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
     emptyNewAccessoryForm,
   );
   const [accessoryError, setAccessoryError] = useState("");
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedSearch(searchQuery), 300);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
 
   useEffect(() => {
     setDepartmentRoomMapState(buildDepartmentRoomMap(accessoryItems));
@@ -357,6 +369,10 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
     selectedRoom,
   ]);
 
+  useEffect(() => {
+    setPage((current) => Math.min(current, Math.max(1, Math.ceil(filteredAccessories.length / 50))));
+  }, [filteredAccessories.length]);
+
   const hasActiveFilters =
     selectedCategory ||
     selectedItemName ||
@@ -414,24 +430,23 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
   };
 
   const loadAccessoryDetails = async () => {
+    listController.current?.abort();
+    const controller = new AbortController();
+    listController.current = controller;
+    savedEdits.current.clear();
+    setListLoading(true);
+    setListComplete(false);
+    setAccessoryError("");
     try {
-      const params = new URLSearchParams({ page: "1", limit: "1000" });
-      if (searchQuery.trim()) params.set("search", searchQuery.trim());
+      const params = new URLSearchParams({ page: "1", limit: "50" });
+      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
       if (selectedCategory && !isNoneFilter(selectedCategory)) params.set("category", selectedCategory);
       if (selectedItemName && !isNoneFilter(selectedItemName)) params.set("itemName", selectedItemName);
       if (selectedDepartment && !isNoneFilter(selectedDepartment)) params.set("department", selectedDepartment);
       if (selectedRoom && !isNoneFilter(selectedRoom)) params.set("room", selectedRoom);
       if (selectedAcademicYear) params.set("academicYear", selectedAcademicYear);
       if (selectedDate) params.set("date", formatDate(selectedDate));
-      const response = await fetch(`${API_BASE_URL}/api/item-details?${params}`, { headers: authHeaders });
-      const data = (await response.json()) as AccessoryDetailsResponse;
-
-      if (!response.ok || !data.ok) {
-        throw new Error(data.message ?? "Failed to load accessory details");
-      }
-
-      setAccessoryItems(
-        data.items.map((item) => ({
+      const mapItem = (item: ApiAccessoryDetail): AccessoryItem => ({
           id: item.id,
           itemDetailId: item.item_detail_id,
           itemName: item.item_name,
@@ -443,15 +458,40 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
           registeredDate: item.registered_date,
           createdAt: item.created_at,
           remark: item.remark,
-        })),
-      );
+        });
+      // Show the first small batch immediately. Continue in small batches so
+      // transfer selection and CSV export retain the complete matching list.
+      let nextPage = 1;
+      let totalPages = 1;
+      do {
+        params.set("page", String(nextPage));
+        const response = await fetch(`${API_BASE_URL}/api/item-details?${params}`, {
+          headers: authHeaders, signal: controller.signal,
+        });
+        const data = (await response.json()) as AccessoryDetailsResponse;
+        if (!response.ok || !data.ok) throw new Error(data.message ?? "Failed to load accessory details");
+        if (controller.signal.aborted) return;
+        const items = data.items.map(mapItem).map((item) => ({ ...item, ...savedEdits.current.get(item.id) }));
+        if (nextPage === 1) {
+          setAccessoryItems(items);
+          setPage(1);
+        } else {
+          setAccessoryItems((current) => [...current, ...items]);
+        }
+        totalPages = data.pagination.totalPages;
+        nextPage += 1;
+      } while (nextPage <= totalPages);
+      setListComplete(true);
       setAccessoryError("");
     } catch (error) {
+      if (controller.signal.aborted) return;
       setAccessoryError(
         error instanceof Error
           ? error.message
           : "Failed to load accessory details",
       );
+    } finally {
+      if (!controller.signal.aborted) setListLoading(false);
     }
   };
 
@@ -507,7 +547,8 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
     // not fail once and leave the modal with text-only fallback locations.
     if (authLoading || !accessToken) return;
     void loadAccessoryDetails();
-  }, [accessToken, authLoading, searchQuery, selectedCategory, selectedItemName, selectedDepartment, selectedRoom, selectedAcademicYear]);
+    return () => listController.current?.abort();
+  }, [accessToken, authLoading, debouncedSearch, selectedCategory, selectedItemName, selectedDepartment, selectedRoom, selectedAcademicYear, selectedDate]);
 
   useEffect(() => {
     if (authLoading || !accessToken) return;
@@ -806,7 +847,10 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
         throw new Error(data.message ?? "Failed to update accessory details");
       }
 
-      await loadAccessoryDetails();
+      savedEdits.current.set(activeItem.id, { status: payload.status as AccessoryStatus, remark: payload.remark.trim() });
+      setAccessoryItems((items) => items.map((item) => item.id === activeItem.id
+        ? { ...item, status: payload.status as AccessoryStatus, remark: payload.remark.trim() }
+        : item));
       setActiveAction(null);
     } catch (error) {
       setAccessoryError(
@@ -862,7 +906,7 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
   return {
     headerProps: {
       insertFileInputRef,
-      canExport: filteredAccessories.length > 0,
+      canExport: listComplete && filteredAccessories.length > 0,
       onInsertClick: () => insertFileInputRef.current?.click(),
       onInsertFile: handleInsertFile,
       onExport: exportVisibleAccessories,
@@ -901,10 +945,20 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
       formatDate,
       isNoneFilter,
       noneFilterValue: NONE_FILTER,
-      onTransferClick: () => setToolbarAction("transfer"),
+      onTransferClick: () => {
+        if (!listComplete) {
+          setAccessoryError("Please wait for the complete item list before starting a transfer.");
+          return;
+        }
+        setToolbarAction("transfer");
+      },
     },
     tableProps: {
-      filteredAccessories,
+      filteredAccessories: filteredAccessories.slice((page - 1) * 50, page * 50),
+      page,
+      totalPages: Math.max(1, Math.ceil(filteredAccessories.length / 50)),
+      onPageChange: setPage,
+      loading: listLoading,
       statusClasses,
       openActionId,
       setOpenActionId,
@@ -940,6 +994,7 @@ export function useAccessoryDetails({ departmentName }: { departmentName?: strin
       onClose: () => setToolbarAction(null),
     },
     actionMenuModalProps: {
+      errorMessage: accessoryError,
       activeAction,
       categories,
       statuses: Object.keys(statusClasses) as AccessoryStatus[],
